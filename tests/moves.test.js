@@ -60,3 +60,18 @@ test('la roulade reste au sol', () => {
   run(m, 0.3);
   assert.equal(m.height, 0);
 });
+
+test('la roulade garde le héros au ras du sol assez longtemps pour passer sous un obstacle', () => {
+  const m = createMoveController({ roll: 1.1 });
+  m.roll();
+  assert.equal(m.low, false, 'il commence debout');
+  let lowTime = 0;
+  const step = 1 / 60;
+  for (let t = 0; t < 1.2; t += step) {
+    m.update(step);
+    if (m.low) lowTime += step;
+  }
+  // À 12 m/s, 0,55 s au sol = plus de 6 m parcourus tête baissée.
+  assert.ok(lowTime > 0.55, `au ras du sol pendant ${lowTime.toFixed(2)} s`);
+  assert.equal(m.low, false, 'relevé à la fin');
+});
