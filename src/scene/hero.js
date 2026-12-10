@@ -7,7 +7,7 @@ const HERO_HEIGHT = 1.8; // en mètres
 const FADE = 0.25; // durée du fondu entre deux animations, en secondes
 
 /**
- * Charge le héros et ses animations ("Walking" et "Running" dans le FBX).
+ * Charge le héros et ses animations (Running, Walking, Saut, Roulade, Gauche, Droite dans le FBX).
  * Renvoie { object, play(name), update(delta) }.
  */
 export async function loadHero() {
