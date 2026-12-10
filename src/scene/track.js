@@ -111,24 +111,6 @@ export function createTrack() {
       lights.add(light);
     }
   }
-  // Lampadaires sur les trottoirs (même rythme que les reflets).
-  const metal = new THREE.MeshStandardMaterial({ color: 0x1d1a3f, roughness: 0.4, metalness: 0.7 });
-  const lampHead = neon(0xd9f7ff, 3);
-  for (const side of [-1, 1]) {
-    for (let z = Z_NEAR; z > -110; z -= LIGHT_PERIOD) {
-      const lamp = new THREE.Group();
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.14, 5, 0.14), metal);
-      post.position.y = 2.5;
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.1, 0.1), metal);
-      arm.position.set(-side * 0.55, 5, 0);
-      const head = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.08, 0.25), lampHead);
-      head.position.set(-side * 1.0, 4.94, 0);
-      lamp.add(post, arm, head);
-      lamp.position.set(side * (ROAD_HALF + 2.6), 0, z - LIGHT_PERIOD / 4);
-      post.castShadow = true;
-      lights.add(lamp);
-    }
-  }
   group.add(lights);
 
   let travelled = 0;

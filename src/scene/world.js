@@ -7,6 +7,7 @@ import { COLORS, LIGHT_LEVEL } from '../theme.js';
 import { createSky } from './sky.js';
 import { createTrack } from './track.js';
 import { createCity } from './city.js';
+import { createStreet } from './street.js';
 
 export { LANE_WIDTH, LANES } from './track.js';
 
@@ -74,7 +75,9 @@ export function createWorld(container) {
   const sky = createSky();
   const track = createTrack();
   const city = createCity();
-  scene.add(sky, track.group, city.group);
+  const street = createStreet();
+  street.ready.catch((error) => console.error('Rue Blender non chargée :', error));
+  scene.add(sky, track.group, city.group, street.group);
 
   // Halo autour des néons et des fenêtres (bloom), puis tone mapping et couleurs sRGB.
   const composer = new EffectComposer(renderer);
@@ -87,6 +90,7 @@ export function createWorld(container) {
     const distance = speed * delta;
     track.update(distance);
     city.update(distance);
+    street.update(distance);
   }
 
   function render() {

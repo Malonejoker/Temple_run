@@ -45,10 +45,12 @@ src/
 public/               fichiers servis tels quels (accessibles depuis /...)
   assets/hero/        personnages (robot.fbx, nova.fbx : rig Mixamo, 30 fps, animations
                       Running, Walking, Saut, Roulade, Gauche, Droite)
-  assets/decor/       décor
+  assets/decor/       décor (street.glb : tronçons de rue faits dans Blender)
   assets/audio/       sons et musique
   data/               questions (JSON)
 docs/                 documents du projet (charte-graphique.md, notes)
+tools/blender/        script qui génère les tronçons de rue (street_modules.py)
+assets-src/           fichiers sources des modèles (.blend)
 tests/                tests automatiques (npm test)
 ```
 

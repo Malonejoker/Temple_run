@@ -39,11 +39,24 @@ Pictogramme double chevron (cyan puis rose) + « REVISION » en Exo 2 ExtraBold 
 |---|---|---|
 | Ciel | `src/scene/sky.js` | dégradé nuit → violet → lueur de la ville, étoiles, soleil rétro rayé |
 | Sol | `src/scene/track.js` | asphalte mouillé (flaques qui reflètent), pointillés roses, dalles aux joints roses discrets |
-| Bords de piste | `src/scene/track.js` | trottoirs, bandes cyan lumineuses, lampadaires |
-| Ville | `src/scene/city.js` | tours aux fenêtres allumées, enseignes néon, arches au-dessus de la piste |
+| Bords de piste | `src/scene/track.js` | bordures, bandes cyan lumineuses |
+| Rue (v2, Blender) | `src/scene/street.js` + `public/assets/decor/street.glb` | 3 tronçons de 20 m enchaînés au hasard : trottoirs, immeubles aux fenêtres en relief, vitrines, stores, enseignes, escaliers de secours, lampadaires, bancs, poubelles |
+| Ville au loin | `src/scene/city.js` | tours d'arrière-plan aux fenêtres allumées, arches au-dessus de la piste |
 | Ambiance | `src/scene/world.js` | brouillard violet, reflets néon, halo lumineux (bloom) |
 
 Tout ce qui défile avance à la vitesse du héros : `world.update(delta, vitesse)`.
+
+### Modifier les tronçons de rue (Blender)
+
+Les tronçons sont générés par un script : `tools/blender/street_modules.py` (couleurs des matériaux en haut du fichier, une fonction par élément de rue). Pour régénérer `street.glb` après une modification :
+
+```bash
+blender --background --python tools/blender/street_modules.py
+```
+
+Le fichier `assets-src/decor/street.blend` permet d'ouvrir les tronçons dans Blender pour les regarder ou les retoucher à la main. Attention : relancer le script écrase `street.glb` et `street.blend`.
+
+Contraintes pour un nouveau tronçon : 20 m de long (Y de 0 à 20 dans Blender), rien entre X = -4,4 et X = 4,4 (chaussée du jeu), façades à X = ±9, quelques milliers de faces au plus, export en `.glb`.
 
 ## Règles de lisibilité
 

@@ -25,9 +25,9 @@ export function createCity() {
     while (z > Z_RECYCLE - CITY_SPAN) {
       const width = 6 + rand() * 8;
       const depth = 7 + rand() * 9;
-      const height = 16 + rand() * rand() * 85;
+      const height = 30 + rand() * rand() * 90;
       const gap = 1 + rand() * 4;
-      const x = side * (14 + rand() * 9 + width / 2);
+      const x = side * (27 + rand() * 14 + width / 2);
 
       // Chaque tour a sa propre copie de texture, répétée selon sa taille (fenêtres de taille constante).
       const set = facades[Math.floor(rand() * facades.length)];
