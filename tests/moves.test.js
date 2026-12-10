@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createMoveController } from '../src/game/moves.js';
+import { createMoveController, JUMP_HEIGHT } from '../src/game/moves.js';
 
 const run = (controller, seconds, step = 1 / 60) => {
   let ended = null;
@@ -40,4 +40,23 @@ test('on peut ressauter dès la réception', () => {
   m.jump();
   run(m, 0.61);
   assert.equal(m.jump(), true);
+});
+
+test('le saut monte jusqu\'à JUMP_HEIGHT au milieu, et redescend au sol', () => {
+  const m = createMoveController({ jump: 0.75 });
+  assert.equal(m.height, 0);
+  m.jump();
+  run(m, 0.05);
+  assert.equal(m.height, 0, 'encore accroupi : pas encore décollé');
+  run(m, 0.75 / 2 - 0.05);
+  assert.ok(Math.abs(m.height - JUMP_HEIGHT) < 0.02, 'au sommet');
+  run(m, 0.75 / 2);
+  assert.equal(m.height, 0, 'retombé');
+});
+
+test('la roulade reste au sol', () => {
+  const m = createMoveController();
+  m.roll();
+  run(m, 0.3);
+  assert.equal(m.height, 0);
 });

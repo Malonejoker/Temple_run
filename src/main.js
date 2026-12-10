@@ -72,6 +72,7 @@ world.renderer.setAnimationLoop((time) => {
   lanes.update(delta);
   moves.update(delta);
   player.position.x = lanes.x;
+  player.position.y = moves.height;
   player.rotation.z = lanes.lean;
   player.rotation.y = lanes.yaw;
 

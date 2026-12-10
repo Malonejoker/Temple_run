@@ -3,8 +3,14 @@
 // Une seule action à la fois : on ne peut pas sauter pendant une roulade, ni l'inverse.
 // Le changement de voie reste possible pendant l'action (c'est lanes.js qui s'en occupe).
 
-/** Durées par défaut, en secondes (hero.js les règle sur les mêmes valeurs). */
-export const MOVE_DURATIONS = { jump: 0.6, roll: 0.7 };
+/** Durées par défaut, en secondes (hero.js règle les animations sur les mêmes valeurs). */
+export const MOVE_DURATIONS = { jump: 0.75, roll: 0.7 };
+
+/** Hauteur du saut : de combien le héros entier monte au sommet, en mètres (en plus de l'animation). */
+export const JUMP_HEIGHT = 1.1;
+// Phase en l'air dans l'animation de saut (fraction de sa durée) : avant, il s'accroupit ; après, il amortit.
+const AIR_START = 0.2; // décollage : image 23 du FBX
+const AIR_END = 0.75; // réception : image 39 du FBX
 
 /**
  * @param {{ jump?: number, roll?: number }} [durations] durée de chaque action, en secondes
@@ -40,6 +46,15 @@ export function createMoveController(durations = {}) {
     /** Action en cours : 'jump', 'roll' ou null. */
     get current() {
       return current;
+    },
+    /**
+     * Hauteur du héros au-dessus de la piste, en mètres : arc de parabole pendant la phase en l'air
+     * du saut, 0 le reste du temps. Servira aussi à savoir si le héros passe au-dessus d'un obstacle.
+     */
+    get height() {
+      if (current !== 'jump') return 0;
+      const u = (elapsed / length.jump - AIR_START) / (AIR_END - AIR_START);
+      return u > 0 && u < 1 ? 4 * JUMP_HEIGHT * u * (1 - u) : 0;
     },
     /** Avancement de l'action en cours, de 0 à 1 (0 si aucune action). */
     get progress() {
