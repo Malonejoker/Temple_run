@@ -8,6 +8,8 @@ import { createSky } from './sky.js';
 import { createTrack } from './track.js';
 import { createCity } from './city.js';
 import { createStreet } from './street.js';
+import { createAtmosphere } from './atmosphere.js';
+import { createFilmPass } from './postfx.js';
 
 export { LANE_WIDTH, LANES } from './track.js';
 
@@ -60,7 +62,7 @@ export function createWorld(container) {
   camera.lookAt(0, 1.2, -6);
 
   // Lumières : ambiance violette, « lune » froide qui donne l'ombre du héros, contre-jour rose.
-  scene.add(new THREE.HemisphereLight(0x6a5acd, 0x120a24, 0.6));
+  scene.add(new THREE.HemisphereLight(0x6a5acd, 0x120a24, 0.4));
   const moon = new THREE.DirectionalLight(0xbcd2ff, 1.4);
   moon.position.set(5, 12, 8);
   moon.castShadow = true;
@@ -76,21 +78,46 @@ export function createWorld(container) {
   const track = createTrack();
   const city = createCity();
   const street = createStreet();
-  street.ready.catch((error) => console.error('Rue Blender non chargée :', error));
-  scene.add(sky, track.group, city.group, street.group);
+  const atmosphere = createAtmosphere();
+  for (const [part, name] of [[city, 'Ville'], [street, 'Rue'], [atmosphere, 'Ambiance']]) {
+    part.ready.catch((error) => console.error(`${name} : modèles non chargés`, error));
+  }
+  scene.add(sky, track.group, city.group, street.group, atmosphere.group);
 
-  // Halo autour des néons et des fenêtres (bloom), puis tone mapping et couleurs sRGB.
-  const composer = new EffectComposer(renderer);
+  // Le reflet de la chaussée ne redessine que ce qui se voit dans une flaque (calque REFLECT) :
+  // lumières, néons, enseignes, vitrines, halos, héros, voitures volantes. Pas les murs ni le ciel.
+  const REFLECT = 1;
+  track.reflection.getReflectionCamera(camera).layers.set(REFLECT);
+  const shines = (m) =>
+    m.isMeshBasicMaterial || m.blending === THREE.AdditiveBlending || (m.emissive && m.emissiveIntensity > 0 && m.emissive.getHex() !== 0);
+  const tagReflective = (root) =>
+    root.traverse((o) => {
+      if (o.isLight || (o.isMesh && shines(o.material) && !o.material.userData.noReflection)) o.layers.enable(REFLECT);
+    });
+  const reflect = (root) => root.traverse((o) => o.layers.enable(REFLECT));
+  tagReflective(scene);
+  Promise.allSettled([city.ready, street.ready, atmosphere.ready]).then(() => tagReflective(scene));
+  atmosphere.ready.then(() => reflect(atmosphere.cars));
+
+  // Halo autour des néons et des fenêtres (bloom), tone mapping et couleurs sRGB, puis retouche « film ».
+  // Image de travail en HDR. Pas d'anticrénelage MSAA (samples) ici : avec le halo, il donnait un écran
+  // noir sur certaines cartes graphiques (vu sur le PC de l'équipe, pas dans le rendu logiciel).
+  const target = new THREE.WebGLRenderTarget(container.clientWidth, container.clientHeight, { type: THREE.HalfFloatType });
+  const composer = new EffectComposer(renderer, target);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(container.clientWidth, container.clientHeight), 0.6 * LIGHT_LEVEL, 0.5, 0.88);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(container.clientWidth, container.clientHeight), 0.85 * LIGHT_LEVEL, 0.65, 0.88);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
+  const film = createFilmPass();
+  composer.addPass(film);
 
   function update(delta, speed) {
     const distance = speed * delta;
+    film.uniforms.time.value = (film.uniforms.time.value + delta) % 100;
     track.update(distance);
     city.update(distance);
     street.update(distance);
+    atmosphere.update(delta, distance);
   }
 
   function render() {
@@ -106,5 +133,5 @@ export function createWorld(container) {
   }
   window.addEventListener('resize', resize);
 
-  return { renderer, scene, camera, update, render };
+  return { renderer, scene, camera, update, render, reflect };
 }

@@ -40,23 +40,48 @@ Pictogramme double chevron (cyan puis rose) + « REVISION » en Exo 2 ExtraBold 
 | Ciel | `src/scene/sky.js` | dégradé nuit → violet → lueur de la ville, étoiles, soleil rétro rayé |
 | Sol | `src/scene/track.js` | asphalte mouillé (flaques qui reflètent), pointillés roses, dalles aux joints roses discrets |
 | Bords de piste | `src/scene/track.js` | bordures, bandes cyan lumineuses |
-| Rue (v2, Blender) | `src/scene/street.js` + `public/assets/decor/street.glb` | 3 tronçons de 20 m enchaînés au hasard : trottoirs, immeubles aux fenêtres en relief, vitrines, stores, enseignes, escaliers de secours, lampadaires, bancs, poubelles |
-| Ville au loin | `src/scene/city.js` | tours d'arrière-plan aux fenêtres allumées, arches au-dessus de la piste |
-| Ambiance | `src/scene/world.js` | brouillard violet, reflets néon, halo lumineux (bloom) |
+| Rue cyberpunk | `src/scene/street.js` | immeubles Kenney le long des trottoirs, vitrines, enseignes, néons, lampadaires, câbles (voir ci-dessous) |
+| Modèles 3D | `src/scene/kenney.js` + `public/assets/kenney/` | chargement des modèles Kenney et matériau « nuit » (murs sombres, fenêtres allumées) |
+| Matières de la rue | `src/scene/decorTextures.js` | dalles mouillées, enseignes et publicités |
+| Ville au loin | `src/scene/city.js` | deux rangées de gratte-ciel, enseignes géantes, passerelles au-dessus de la piste |
+| Devantures | `src/scene/shopfront.js` | boutiques en relief avec intérieur en profondeur (épicerie, ramen, laverie, arcade), rideaux métalliques tagués, distributeurs, poubelles et sacs |
+| Lumière | `src/scene/glow.js`, `src/scene/street.js` | halos des enseignes sur les murs et le trottoir, faisceaux des lampadaires (toujours allumés, rien ne s'allume à l'approche) |
+| Sol mouillé | `src/scene/track.js` | reflet de la rue dans la chaussée (net dans les flaques, ondulé ailleurs) |
+| Ambiance | `src/scene/atmosphere.js`, `src/scene/world.js` | voitures volantes, pluie fine, nappes de brume colorée, brouillard violet, halo lumineux (bloom) |
+| Image | `src/scene/postfx.js` | anticrénelage, aberration chromatique sur les bords, ombres bleutées, vignettage, grain |
 
 Tout ce qui défile avance à la vitesse du héros : `world.update(delta, vitesse)`.
 
-### Modifier les tronçons de rue (Blender)
+### Rue cyberpunk
 
-Les tronçons sont générés par un script : `tools/blender/street_modules.py` (couleurs des matériaux en haut du fichier, une fonction par élément de rue). Pour régénérer `street.glb` après une modification :
+![Aperçu de la rue cyberpunk](apercu-decor-cyberpunk.png)
 
-```bash
-blender --background --python tools/blender/street_modules.py
-```
+Inspiration : rue de ville cyberpunk la nuit, dense et verticale, éclairée surtout par les enseignes.
 
-Le fichier `assets-src/decor/street.blend` permet d'ouvrir les tronçons dans Blender pour les regarder ou les retoucher à la main. Attention : relancer le script écrase `street.glb` et `street.blend`.
+- **Immeubles** : modèles de Kenney (packs « City Kit », licence CC0), tirés au hasard et alignés sur la façade (x = ±9 m). Leur palette claire d'origine est remplacée par un matériau « nuit » (`cyberMaterial` dans `kenney.js`) : murs gris-bleu sombres, vitres lisses dont une partie s'allume au hasard en jaune chaud, blanc froid, cyan, rose ou violet.
+- **Rez-de-chaussée** : devanture en relief (soubassement, piliers, montants, porte, bandeau d'enseigne). La vitre montre une vraie pièce qui bouge avec le point de vue (fond, sol carrelé, plafond à rampes lumineuses) : épicerie de nuit, bar à ramen, laverie, salle d'arcade. Environ une boutique sur cinq est fermée par un rideau métallique tagué (404, NULL, GOTO…).
+- **Murs** : salissure, coulures de pluie et zones mouillées plus brillantes, calculées dans le matériau des immeubles.
+- **Étages** : enseignes verticales en saillie (HÔTEL, BAR, TAXI, LOOP), bandeaux néon à hauteur d'étage ou néon vertical à l'angle, grands panneaux publicitaires sur les façades hautes.
+- **Au-dessus de la rue** : câbles qui pendent d'une façade à l'autre (certains avec des ampoules), passerelles fermées tous les 70 m, voitures volantes dans les deux sens, pluie fine.
+- **Trottoirs** : dalles mouillées, lampadaires, distributeurs de boissons éclairés, poubelles et sacs-poubelle contre les murs (jamais sur la chaussée). Tout objet doit se reconnaître au premier coup d'œil.
+- **Enseignes** : quelques clins d'œil au cours (LA PILE, FIFO BAR, O(1) CAFÉ, BIG O, TANT QUE…) ; les publicités affichent le logo du jeu, « O(log n) », « PILE OU FILE ? ».
 
-Contraintes pour un nouveau tronçon : 20 m de long (Y de 0 à 20 dans Blender), rien entre X = -4,4 et X = 4,4 (chaussée du jeu), façades à X = ±9, quelques milliers de faces au plus, export en `.glb`.
+### Modifier la rue
+
+- Mots des enseignes, publicités : `src/scene/decorTextures.js` ; intérieurs des boutiques, tags, distributeurs : `src/scene/shopfront.js`.
+- Choix des immeubles et fréquence de tirage, densité des enseignes, câbles, lampadaires : `src/scene/street.js` (constantes en haut du fichier).
+- Gratte-ciel du fond et passerelles : `src/scene/city.js` ; voitures volantes et pluie : `src/scene/atmosphere.js`.
+- Luminosité des murs et proportion de fenêtres allumées : options `wall` et `lit` passées à `loadKit`.
+- Ajouter un modèle Kenney : copier son `.glb` dans `public/assets/kenney/<pack>/` (avec `Textures/colormap.png` du pack), puis l'ajouter à la liste du fichier qui l'utilise.
+
+### Ce qui fait la qualité de l'image
+
+- **La lumière vient des néons** : murs sombres (béton de nuit), et tout ce qui est éclairé l'est par une enseigne, une vitrine ou un lampadaire (halos peints + quelques vraies lampes).
+- **Le sol mouillé reflète** : le reflet ne redessine que ce qui brille (calque 1 : lumières, néons, enseignes, vitrines, halos, héros, voitures volantes), pas les murs ni le ciel.
+- **L'air est humide** : faisceaux sous les lampes, nappes de brume rose et violette, pluie fine.
+- **Un seul matériau par sorte de lumière** : halos et néons portent leur couleur dans la géométrie (`glowPlane`, `neonMesh`) ; les éléments d'un immeuble sont fusionnés (`mergeByMaterial`).
+
+Contraintes : rien au sol entre x = -4,4 et x = 4,4 (chaussée), rien au-dessus de la piste sous 7 m, pas de surface lumineuse tournée vers le bas au-dessus de la piste (elle se refléterait comme une tache), environ 1 100 appels de dessin par image au plus, reflet compris (mesurés avec `renderer.info`).
 
 ## Règles de lisibilité
 

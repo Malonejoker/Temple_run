@@ -75,53 +75,6 @@ export function asphaltTextures() {
 }
 
 /**
- * Façade de tour : murs sombres et fenêtres, une partie allumée (cyan, rose ou lumière chaude).
- * Renvoie { map, emissiveMap } : les fenêtres allumées brillent la nuit.
- */
-export function facadeTextures(seed) {
-  const rand = random(seed);
-  const W = 256;
-  const H = 512;
-  const cols = 8;
-  const rows = 16;
-  const lit = [];
-  const palette = [css(COLORS.neonCyan), css(COLORS.neonPink), '#ffd9a0', '#ffd9a0', '#c9d6ff'];
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      if (rand() < 0.24) lit.push([c, r, palette[Math.floor(rand() * palette.length)], 0.35 + rand() * 0.65]);
-    }
-  }
-  const cw = W / cols;
-  const rh = H / rows;
-  const drawWindows = (ctx, litOnly) => {
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        ctx.fillStyle = litOnly ? '#000' : '#1b1838';
-        ctx.fillRect(c * cw + 8, r * rh + 9, cw - 16, rh - 18);
-      }
-    }
-    for (const [c, r, color, a] of lit) {
-      ctx.globalAlpha = a;
-      ctx.fillStyle = color;
-      ctx.fillRect(c * cw + 8, r * rh + 9, cw - 16, rh - 18);
-    }
-    ctx.globalAlpha = 1;
-  };
-
-  const map = canvasTexture(W, H, (ctx) => {
-    ctx.fillStyle = css(COLORS.facade);
-    ctx.fillRect(0, 0, W, H);
-    drawWindows(ctx, false);
-  });
-  const emissiveMap = canvasTexture(W, H, (ctx) => {
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, W, H);
-    drawWindows(ctx, true);
-  });
-  return { map, emissiveMap };
-}
-
-/**
  * Dalles du trottoir et du sol de la ville : joints roses lumineux, discrets.
  */
 export function gridTexture() {
