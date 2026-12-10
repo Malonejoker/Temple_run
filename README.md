@@ -22,6 +22,12 @@ Autres commandes :
 
 - `npm run build` : produit la version finale dans `dist/`.
 - `npm run preview` : lance cette version finale en local pour la tester.
+- `npm test` : lance les tests automatiques (dossier `tests/`).
+
+## Commandes du jeu
+
+- **← / →** (ou **Q / D** en AZERTY, **A / D** en QWERTY, ou glisser le doigt) : changer de voie.
+- **Espace** : marcher / courir (test des animations, provisoire).
 
 ## Arborescence
 
@@ -33,7 +39,8 @@ src/
   style.css           styles de l'interface (variables CSS de la charte)
   scene/              3D : monde, caméra, lumières, halo (world.js), ciel (sky.js),
                       piste (track.js), ville (city.js), textures (textures.js), héros (hero.js)
-  game/               règles du jeu : voies, questions, vies, score
+  game/               règles du jeu : changement de voie (lanes.js), commandes (input.js),
+                      puis questions, vies, score
   ui/                 interface : menu, HUD, Game Over
 public/               fichiers servis tels quels (accessibles depuis /...)
   assets/hero/        personnage (robot.fbx : rig Mixamo, animations Walking et Running)
@@ -41,6 +48,7 @@ public/               fichiers servis tels quels (accessibles depuis /...)
   assets/audio/       sons et musique
   data/               questions (JSON)
 docs/                 documents du projet (charte-graphique.md, notes)
+tests/                tests automatiques (npm test)
 ```
 
 Les fichiers à charger dans le jeu (modèles 3D, sons, questions) vont dans `public/` : `public/assets/hero/robot.fbx` se charge avec l'URL `/assets/hero/robot.fbx`.
