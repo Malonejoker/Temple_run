@@ -7,7 +7,6 @@ import { listenControls } from './game/input.js';
 
 const RUN_SPEED = 12; // vitesse de défilement de la piste en course, en m/s
 const WALK_SPEED = 3;
-const CAMERA_FOLLOW = 0.4; // la caméra suit 40 % du déplacement latéral du héros
 
 const container = document.getElementById('app');
 const status = document.getElementById('status');
@@ -63,9 +62,6 @@ window.addEventListener('keydown', (event) => {
   hero.play(running ? 'Walking' : 'Running');
 });
 
-const { camera } = world;
-const cameraBase = camera.position.clone();
-
 world.renderer.setAnimationLoop((time) => {
   timer.update(time);
   const delta = Math.min(timer.getDelta(), 0.1);
@@ -76,9 +72,6 @@ world.renderer.setAnimationLoop((time) => {
   player.position.y = moves.height;
   player.rotation.z = lanes.lean;
   player.rotation.y = lanes.yaw;
-
-  camera.position.x = cameraBase.x + lanes.x * CAMERA_FOLLOW;
-  camera.lookAt(lanes.x * CAMERA_FOLLOW * 0.5, 1.2, -6);
 
   hero?.update(delta);
   world.update(delta, speed);
