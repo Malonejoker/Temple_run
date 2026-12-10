@@ -1,8 +1,13 @@
 import * as THREE from 'three';
 import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
 
-// Le robot de Clément (rig Mixamo) est exporté en centimètres : 190 unités de haut.
-const HERO_URL = '/assets/hero/robot.fbx';
+// Personnages de Clément (rig Mixamo, mêmes animations) : robot blanc et Nova Scout (skin sombre
+// aux touches cyan, retenu par défaut car il colle à la charte « Circuit néon »).
+export const HEROES = {
+  nova: '/assets/hero/nova.fbx',
+  robot: '/assets/hero/robot.fbx',
+};
+export const DEFAULT_HERO = 'nova';
 const HERO_HEIGHT = 1.8; // en mètres
 const FADE = 0.25; // durée du fondu entre deux animations, en secondes
 const FADE_ONCE = 0.1; // fondu plus court pour les mouvements brefs (saut, roulade, pas de côté)
@@ -24,16 +29,32 @@ function removeRootMotion(clip) {
 
 /**
  * Charge le héros et ses animations (Running, Walking, Saut, Roulade, Gauche, Droite dans le FBX).
+ * @param {keyof HEROES} name personnage à charger (nova par défaut)
  * Renvoie { object, play(name), playOnce(name, duration), update(delta) }.
  */
-export async function loadHero() {
-  const object = await new FBXLoader().loadAsync(HERO_URL);
+export async function loadHero(name = DEFAULT_HERO) {
+  const object = await new FBXLoader().loadAsync(HEROES[name] ?? HEROES[DEFAULT_HERO]);
 
   const size = new THREE.Box3().setFromObject(object).getSize(new THREE.Vector3());
   object.scale.setScalar(HERO_HEIGHT / size.y);
   object.rotation.y = Math.PI; // le héros court vers le fond de l'écran
   object.traverse((child) => {
-    if (child.isMesh) child.castShadow = true;
+    if (!child.isMesh) return;
+    child.castShadow = true;
+    // Le FBX arrive avec un matériau « Phong » au reflet blanc très fort : le skin sombre de Nova
+    // paraissait gris clair. On passe à un matériau PBR qui garde la texture et la carte de relief,
+    // et prend les reflets néon de la ville.
+    const old = child.material;
+    if (old?.isMeshPhongMaterial) {
+      child.material = new THREE.MeshStandardMaterial({
+        name: old.name,
+        map: old.map,
+        normalMap: old.normalMap,
+        roughness: 0.5,
+        metalness: 0.35,
+      });
+      old.dispose();
+    }
   });
 
   for (const clip of object.animations) {

@@ -27,8 +27,11 @@ Autres commandes :
 ## Commandes du jeu
 
 - **← / →** (ou **Q / D** en AZERTY, **A / D** en QWERTY, ou glisser à gauche / à droite) : changer de voie.
-- **↑** ou **Espace** (ou **Z** en AZERTY, **W** en QWERTY, ou glisser vers le haut) : sauter.
-- **↓** (ou **S**, ou glisser vers le bas) : roulade. En plein saut, elle fait redescendre tout de suite.
+- **↓** (ou **S**, ou glisser vers le bas) : roulade.
+- **Espace** : marcher / courir (test des animations, provisoire).
+- Le saut est mis de côté pour l'instant (logique prête dans `src/game/moves.js`).
+
+Personnage : **Nova Scout** par défaut. Pour tester le robot blanc, ajouter `?heros=robot` à l'adresse (http://localhost:5173/?heros=robot).
 
 La luminosité des néons, de leurs reflets et du halo se règle en un seul endroit : `LIGHT_LEVEL` dans `src/theme.js`.
 

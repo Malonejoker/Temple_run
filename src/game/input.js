@@ -5,7 +5,7 @@
 
 const LEFT = new Set(['ArrowLeft', 'KeyA']);
 const RIGHT = new Set(['ArrowRight', 'KeyD']);
-const UP = new Set(['ArrowUp', 'KeyW', 'Space']);
+const UP = new Set(['ArrowUp', 'KeyW']); // Espace est réservé au test marcher / courir
 const DOWN = new Set(['ArrowDown', 'KeyS']);
 const SWIPE_MIN = 40; // distance minimale d'un glissement, en pixels
 
