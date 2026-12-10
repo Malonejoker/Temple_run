@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+
+# Blender
+*.blend1
+*.blend2
+*.fbm/
