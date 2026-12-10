@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { COLORS } from '../theme.js';
+import { COLORS, LIGHT_LEVEL } from '../theme.js';
 import { asphaltTextures, gridTexture } from './textures.js';
 
 // Largeur d'une voie, en mètres. Les 3 voies sont centrées sur x = -LANE_WIDTH, 0, +LANE_WIDTH.
@@ -18,7 +18,7 @@ const zCenter = Z_NEAR - LENGTH / 2;
 
 /** Matériau « néon » : lumineux, il déclenche le halo (bloom). */
 export function neon(color, intensity = 3) {
-  return new THREE.MeshStandardMaterial({ color: 0x000000, emissive: color, emissiveIntensity: intensity });
+  return new THREE.MeshStandardMaterial({ color: 0x000000, emissive: color, emissiveIntensity: intensity * LIGHT_LEVEL });
 }
 
 /**
@@ -106,7 +106,7 @@ export function createTrack() {
   const lights = new THREE.Group();
   for (const side of [-1, 1]) {
     for (let z = Z_NEAR; z > -70; z -= LIGHT_PERIOD) {
-      const light = new THREE.PointLight(side < 0 ? COLORS.neonCyan : COLORS.neonPink, 18, 16, 1.6);
+      const light = new THREE.PointLight(side < 0 ? COLORS.neonCyan : COLORS.neonPink, 18 * LIGHT_LEVEL, 16, 1.6);
       light.position.set(side * (ROAD_HALF - 0.2), 0.8, z + (side > 0 ? LIGHT_PERIOD / 2 : 0));
       lights.add(light);
     }

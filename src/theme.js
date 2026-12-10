@@ -20,6 +20,10 @@ export const COLORS = {
 // Mêmes couleurs en CSS (pour l'interface HTML).
 export const css = (hex) => `#${hex.toString(16).padStart(6, '0')}`;
 
+// Luminosité des néons, de leurs reflets et du halo (1 = réglage d'origine).
+// Un seul bouton pour toutes les lumières du décor : baisser pour adoucir, monter pour éclairer.
+export const LIGHT_LEVEL = 0.85;
+
 export const FONTS = {
   title: "'Orbitron', sans-serif", // titres, logo, score
   body: "'Exo 2', sans-serif", // questions, réponses, menus
