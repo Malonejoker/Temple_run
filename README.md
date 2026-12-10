@@ -29,8 +29,10 @@ Autres commandes :
 index.html            page du jeu
 src/
   main.js             point d'entrée : crée le monde, charge le héros, boucle d'animation
-  style.css
-  scene/              3D : piste, caméra, lumières (world.js), héros (hero.js)
+  theme.js            charte graphique : couleurs et polices (ne rien coder en dur ailleurs)
+  style.css           styles de l'interface (variables CSS de la charte)
+  scene/              3D : monde, caméra, lumières, halo (world.js), ciel (sky.js),
+                      piste (track.js), ville (city.js), textures (textures.js), héros (hero.js)
   game/               règles du jeu : voies, questions, vies, score
   ui/                 interface : menu, HUD, Game Over
 public/               fichiers servis tels quels (accessibles depuis /...)
@@ -38,7 +40,7 @@ public/               fichiers servis tels quels (accessibles depuis /...)
   assets/decor/       décor
   assets/audio/       sons et musique
   data/               questions (JSON)
-docs/                 documents du projet (maquette, notes)
+docs/                 documents du projet (charte-graphique.md, notes)
 ```
 
 Les fichiers à charger dans le jeu (modèles 3D, sons, questions) vont dans `public/` : `public/assets/hero/robot.fbx` se charge avec l'URL `/assets/hero/robot.fbx`.
@@ -46,6 +48,7 @@ Les fichiers à charger dans le jeu (modèles 3D, sons, questions) vont dans `pu
 ## Liens
 
 - Maquette Figma : https://www.figma.com/design/uuKRWSwahz3ifNUCoZJeKX
+- Charte graphique : [docs/charte-graphique.md](docs/charte-graphique.md)
 - Tableau Trello : https://trello.com/b/OhWCviqF
 
 ## Travailler à deux

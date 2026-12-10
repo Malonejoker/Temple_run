@@ -1,74 +1,96 @@
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { COLORS } from '../theme.js';
+import { createSky } from './sky.js';
+import { createTrack } from './track.js';
+import { createCity } from './city.js';
 
-// Largeur d'une voie, en mètres. Les 3 voies sont centrées sur x = -LANE_WIDTH, 0, +LANE_WIDTH.
-export const LANE_WIDTH = 2.2;
-export const LANES = [-LANE_WIDTH, 0, LANE_WIDTH];
-
-const TRACK_LENGTH = 120;
-const DASH_LENGTH = 1.5;
-const DASH_GAP = 2.5;
+export { LANE_WIDTH, LANES } from './track.js';
 
 /**
- * Crée le renderer, la scène, la caméra, les lumières et la piste à 3 voies.
- * Renvoie aussi update(delta, speed) pour faire défiler la piste.
+ * Environnement pour les reflets : une « pièce » sombre avec des panneaux rose et cyan.
+ * Les surfaces lisses (flaques, robot) y prennent des reflets néon.
+ */
+function neonEnvironment(renderer) {
+  const env = new THREE.Scene();
+  env.background = new THREE.Color(COLORS.night);
+  const panel = (color, x, y, z, w, h) => {
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
+    mesh.position.set(x, y, z);
+    mesh.lookAt(0, 0, 0);
+    env.add(mesh);
+  };
+  panel(new THREE.Color(COLORS.neonPink).multiplyScalar(2), -6, 2, -4, 4, 1.2);
+  panel(new THREE.Color(COLORS.neonCyan).multiplyScalar(2), 6, 2, -4, 4, 1.2);
+  panel(new THREE.Color(COLORS.skyViolet).multiplyScalar(1.5), 0, 8, 0, 14, 14);
+  panel(new THREE.Color(COLORS.accent).multiplyScalar(1.2), 0, 1, -9, 5, 2);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const texture = pmrem.fromScene(env, 0.04).texture;
+  pmrem.dispose();
+  return texture;
+}
+
+/**
+ * Crée le renderer, la caméra, les lumières, le décor (ciel, piste, ville) et le halo des néons.
+ * update(delta, speed) fait défiler le décor ; render() dessine l'image.
  */
 export function createWorld(container) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0f1420);
-  scene.fog = new THREE.Fog(0x0f1420, 25, 70);
+  scene.background = new THREE.Color(COLORS.night);
+  scene.fog = new THREE.FogExp2(COLORS.fog, 0.0105);
+  scene.environment = neonEnvironment(renderer);
+  scene.environmentIntensity = 0.55;
 
   // Caméra derrière et au-dessus du héros, comme dans un endless runner.
-  const camera = new THREE.PerspectiveCamera(
-    55,
-    container.clientWidth / container.clientHeight,
-    0.1,
-    200,
-  );
+  const camera = new THREE.PerspectiveCamera(55, container.clientWidth / container.clientHeight, 0.1, 1000);
   camera.position.set(0, 4.2, 7.5);
   camera.lookAt(0, 1.2, -6);
 
-  scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x20242e, 1.2));
-  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
-  sun.position.set(4, 10, 6);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 });
-  scene.add(sun);
+  // Lumières : ambiance violette, « lune » froide qui donne l'ombre du héros, contre-jour rose.
+  scene.add(new THREE.HemisphereLight(0x6a5acd, 0x120a24, 0.6));
+  const moon = new THREE.DirectionalLight(0xbcd2ff, 1.4);
+  moon.position.set(5, 12, 8);
+  moon.castShadow = true;
+  moon.shadow.mapSize.set(2048, 2048);
+  Object.assign(moon.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 });
+  moon.shadow.bias = -0.0005;
+  scene.add(moon);
+  const rim = new THREE.DirectionalLight(COLORS.neonPink, 0.22);
+  rim.position.set(0, 4, -12);
+  scene.add(rim);
 
-  // Sol de la piste.
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(LANE_WIDTH * 3 + 1, TRACK_LENGTH),
-    new THREE.MeshStandardMaterial({ color: 0x2a3142, roughness: 0.9 }),
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.position.z = -TRACK_LENGTH / 2 + 10;
-  ground.receiveShadow = true;
-  scene.add(ground);
+  const sky = createSky();
+  const track = createTrack();
+  const city = createCity();
+  scene.add(sky, track.group, city.group);
 
-  // Pointillés entre les voies : ils défilent pour donner l'impression de courir.
-  const dashes = new THREE.Group();
-  const dashGeometry = new THREE.PlaneGeometry(0.12, DASH_LENGTH);
-  const dashMaterial = new THREE.MeshBasicMaterial({ color: 0xf2c94c });
-  const period = DASH_LENGTH + DASH_GAP;
-  for (const x of [-LANE_WIDTH / 2, LANE_WIDTH / 2]) {
-    for (let z = 10; z > -TRACK_LENGTH + 10; z -= period) {
-      const dash = new THREE.Mesh(dashGeometry, dashMaterial);
-      dash.rotation.x = -Math.PI / 2;
-      dash.position.set(x, 0.01, z);
-      dashes.add(dash);
-    }
-  }
-  scene.add(dashes);
+  // Halo autour des néons et des fenêtres (bloom), puis tone mapping et couleurs sRGB.
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(container.clientWidth, container.clientHeight), 0.6, 0.5, 0.88);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
 
   function update(delta, speed) {
-    dashes.position.z = (dashes.position.z + speed * delta) % period;
+    const distance = speed * delta;
+    track.update(distance);
+    city.update(distance);
+  }
+
+  function render() {
+    composer.render();
   }
 
   function resize() {
@@ -76,8 +98,9 @@ export function createWorld(container) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    composer.setSize(w, h);
   }
   window.addEventListener('resize', resize);
 
-  return { renderer, scene, camera, update };
+  return { renderer, scene, camera, update, render };
 }

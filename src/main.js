@@ -36,5 +36,5 @@ world.renderer.setAnimationLoop(() => {
   const delta = Math.min(clock.getDelta(), 0.1);
   hero?.update(delta);
   world.update(delta, speed);
-  world.renderer.render(world.scene, world.camera);
+  world.render();
 });
