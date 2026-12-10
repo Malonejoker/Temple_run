@@ -1,0 +1,1750 @@
+{
+  "theme": "Algorithmique – BSc IA appliquée, semestre 1",
+  "consigne": "Pour chaque question : la PREMIÈRE réponse est la bonne (le jeu mélange les voies). Réponses courtes : 25 caractères au plus. « chapitre » sert à trier les questions par cours.",
+  "questions": [
+    {
+      "chapitre": "1 – Bases",
+      "question": "Un algorithme est une succession d'instructions…",
+      "answers": [
+        "Finie et non ambiguë",
+        "Infinie mais précise",
+        "Rapide et sans boucle"
+      ],
+      "explanation": "Définition : succession finie et non ambiguë d'instructions, dans un ordre déterminé."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Afficher l'heure en continu n'est pas un algorithme : pourquoi ?",
+      "answers": [
+        "Succession infinie",
+        "Instruction ambiguë",
+        "Calcul trop lent"
+      ],
+      "explanation": "Un algorithme doit se terminer en un nombre fini d'étapes."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "« Couper en petits morceaux » n'est pas un algorithme : pourquoi ?",
+      "answers": [
+        "C'est ambigu",
+        "C'est infini",
+        "C'est trop rapide"
+      ],
+      "explanation": "Quelle taille de morceaux ? L'instruction n'est pas assez précise."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Le mot « algorithme » vient du nom de quel mathématicien ?",
+      "answers": [
+        "Al-Khwārizmī",
+        "Euclide",
+        "Pythagore"
+      ],
+      "explanation": "Latinisé en « algoritmi »."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Al-Khwārizmī était un mathématicien…",
+      "answers": [
+        "Persan du IXᵉ siècle",
+        "Grec de l'Antiquité",
+        "Français du XVIIᵉ siècle"
+      ],
+      "explanation": "Il a décrit une méthode de résolution des équations du second degré."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Le mot « algèbre » vient de l'arabe « al-jabr », qui signifie…",
+      "answers": [
+        "Restauration",
+        "Calcul",
+        "Nombre"
+      ],
+      "explanation": "Titre de l'ouvrage d'al-Khwārizmī : « abrégé du calcul par la restauration et la comparaison »."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Un algorithme dépend-il du langage de programmation utilisé ?",
+      "answers": [
+        "Non, il est indépendant",
+        "Oui, toujours",
+        "Seulement en Python"
+      ],
+      "explanation": "Un algorithme est indépendant des systèmes et des technologies."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Écrire un algorithme dans un langage de programmation s'appelle…",
+      "answers": [
+        "L'implémentation",
+        "La spécification",
+        "L'itération"
+      ]
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Structure d'un algorithme : réception des informations, puis…",
+      "answers": [
+        "Traitement",
+        "Émission",
+        "Compilation"
+      ],
+      "explanation": "Réception → traitement → émission."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Renvoyer le résultat est quelle étape d'un algorithme ?",
+      "answers": [
+        "L'émission",
+        "La réception",
+        "Le traitement"
+      ],
+      "explanation": "Réception → traitement → émission."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Une variable associe un identifiant (un nom) à…",
+      "answers": [
+        "Une valeur",
+        "Un algorithme",
+        "Une boucle"
+      ],
+      "explanation": "Une variable est un espace de mémoire qui associe un nom à une valeur."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Lequel de ces identifiants de variable est correct ?",
+      "answers": [
+        "NbCarac",
+        "2xlp",
+        "GK+"
+      ],
+      "explanation": "Uniquement des lettres non accentuées et des chiffres, en commençant par une lettre."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Lequel de ces identifiants de variable est correct ?",
+      "answers": [
+        "r0",
+        "-img-",
+        "(liste)"
+      ],
+      "explanation": "Uniquement des lettres non accentuées et des chiffres, en commençant par une lettre."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Lequel de ces identifiants de variable est INCORRECT ?",
+      "answers": [
+        "2xlp",
+        "TOTO",
+        "r0"
+      ],
+      "explanation": "Un identifiant doit commencer par une lettre."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Lequel de ces identifiants de variable est INCORRECT ?",
+      "answers": [
+        "NbÉlèves",
+        "NbEleves",
+        "Fich2"
+      ],
+      "explanation": "Les lettres accentuées sont interdites dans un identifiant."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Une variable qui compte les caractères d'un texte joue le rôle de…",
+      "answers": [
+        "Compteur",
+        "Marqueur",
+        "Sentinelle"
+      ]
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Une variable qui n'existe pas en dehors de son algorithme est…",
+      "answers": [
+        "Locale",
+        "Globale",
+        "Constante"
+      ]
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Dans le calcul du périmètre 2×π×r, la variable π est…",
+      "answers": [
+        "Globale",
+        "Locale",
+        "Un compteur"
+      ],
+      "explanation": "π existe en dehors de l'algorithme ; r, elle, est locale."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Attribuer une valeur à une variable s'appelle…",
+      "answers": [
+        "Une affectation",
+        "Une condition",
+        "Une redirection"
+      ]
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Après une affectation, l'ancienne valeur de la variable est…",
+      "answers": [
+        "Perdue",
+        "Gardée en mémoire",
+        "Ajoutée à la nouvelle"
+      ],
+      "explanation": "La nouvelle valeur remplace l'ancienne : d'où l'importance de l'ordre des affectations."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Comment lire l'instruction n ← 0 ?",
+      "answers": [
+        "n devient 0",
+        "n est égal à 0",
+        "n est comparé à 0"
+      ],
+      "explanation": "C'est un remplacement, pas une égalité."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Échanger a et b avec une 3ᵉ variable c : quelle 1ʳᵉ instruction ?",
+      "answers": [
+        "c ← a",
+        "a ← b",
+        "b ← a"
+      ],
+      "explanation": "c ← a, puis a ← b, puis b ← c. Commencer par a ← b perdrait la valeur de a."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Échange avec c : c ← a, puis a ← b, puis…",
+      "answers": [
+        "b ← c",
+        "c ← b",
+        "a ← c"
+      ]
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Échange sans 3ᵉ variable : a ← a+b, puis b ← a−b, puis…",
+      "answers": [
+        "a ← a−b",
+        "b ← a+b",
+        "a ← a+b"
+      ],
+      "explanation": "b reçoit (a+b)−b = a, puis a reçoit (a+b)−a = b."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Avec d = |a − b|, que renvoie (a + b − d) / 2 ?",
+      "answers": [
+        "Le plus petit de a et b",
+        "Le plus grand de a et b",
+        "La moyenne de a et b"
+      ],
+      "explanation": "Si a ≥ b : (a + b − a + b) / 2 = b."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Avec d = |a − b|, que renvoie (a + b + d) / 2 ?",
+      "answers": [
+        "Le plus grand de a et b",
+        "Le plus petit de a et b",
+        "La différence a − b"
+      ],
+      "explanation": "Si a ≥ b : (a + b + a − b) / 2 = a."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Une condition renvoie…",
+      "answers": [
+        "True ou False",
+        "Un nombre entier",
+        "Une liste"
+      ]
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Laquelle de ces instructions est une condition ?",
+      "answers": [
+        "Moy > 10",
+        "Moy ← 10",
+        "Aller à l'étape 3"
+      ],
+      "explanation": "Une affectation ou une redirection n'est pas une condition."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "« Aller directement à l'instruction 5 » est…",
+      "answers": [
+        "Une redirection",
+        "Une condition",
+        "Une affectation"
+      ]
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Une boucle apparaît quand une redirection renvoie vers…",
+      "answers": [
+        "Une condition",
+        "Une affectation",
+        "La fin de l'algorithme"
+      ]
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Pour répéter une boucle N fois, le compteur c part de 0 et on teste…",
+      "answers": [
+        "c < N",
+        "c ≤ N",
+        "c > N"
+      ],
+      "explanation": "c prend les valeurs 0, 1, …, N−1 : N itérations."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Combien de secondes dans une journée ?",
+      "answers": [
+        "86 400",
+        "3 600",
+        "1 440"
+      ],
+      "explanation": "24 × 60 × 60 = 86 400."
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Durée en secondes de j jours, h heures, m minutes et s secondes ?",
+      "answers": [
+        "s+60×(m+60×(h+24×j))",
+        "s+60×m+60×h+24×j",
+        "j+24×h+60×m+60×s"
+      ]
+    },
+    {
+      "chapitre": "1 – Bases",
+      "question": "Pour passer du carré de n au carré de n + 1, on ajoute…",
+      "answers": [
+        "2n + 1",
+        "n + 1",
+        "2n"
+      ],
+      "explanation": "(n + 1)² = n² + 2n + 1."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Les spécifications d'un algorithme décrivent…",
+      "answers": [
+        "Ses entrées et sorties",
+        "Son temps d'exécution",
+        "Son langage"
+      ],
+      "explanation": "Description complète et non ambiguë des données en entrée et en sortie."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Un algorithme est correct lorsqu'il…",
+      "answers": [
+        "Répond aux spécifications",
+        "Est le plus rapide",
+        "N'a aucune boucle"
+      ]
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Un algorithme est plus efficace qu'un autre lorsqu'il…",
+      "answers": [
+        "Fait moins d'instructions",
+        "A moins de variables",
+        "Est écrit en Python"
+      ],
+      "explanation": "Définition du cours : il exécute moins d'instructions."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Entrée d'un algorithme qui calcule une factorielle ?",
+      "answers": [
+        "Un entier positif",
+        "Un nombre réel",
+        "Une liste de nombres"
+      ]
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Calcul de racine carrée : que faut-il en plus du nombre en entrée ?",
+      "answers": [
+        "Une précision",
+        "Un compteur",
+        "Une liste triée"
+      ],
+      "explanation": "Sans précision, le calcul peut être infini : ce ne serait pas un algorithme."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Spécification d'entrée de tout algorithme de tri : les éléments ont…",
+      "answers": [
+        "Un ordre total",
+        "Des valeurs entières",
+        "Une taille paire"
+      ],
+      "explanation": "Ils doivent appartenir à un ensemble totalement ordonné."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Recherche de maximum : on remplace m par le nombre lu quand…",
+      "answers": [
+        "Il est plus grand que m",
+        "Il est plus petit que m",
+        "Il est pair"
+      ]
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Un nombre premier a exactement combien de diviseurs positifs ?",
+      "answers": [
+        "2",
+        "1",
+        "3"
+      ],
+      "explanation": "1 et lui-même : un algorithme de comptage des diviseurs permet de le tester."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Règle pratique : la durée de doublement vaut environ 70 divisé par…",
+      "answers": [
+        "Le taux en %",
+        "La valeur de départ",
+        "Le nombre d'années"
+      ],
+      "explanation": "70 ≈ 100 × ln(2)."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Avec 2 % de croissance par an, une population double en environ…",
+      "answers": [
+        "35 ans",
+        "20 ans",
+        "50 ans"
+      ],
+      "explanation": "70 / 2 = 35."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "« Tant que x < 2x, multiplier x par 1,07 », avec x > 0 au départ :",
+      "answers": [
+        "Boucle infinie",
+        "S'arrête en 11 tours",
+        "S'arrête tout de suite"
+      ],
+      "explanation": "x < 2x est toujours vrai quand x > 0 : ce n'est pas un algorithme."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Quotient de n par 5 avec des soustractions : on compte…",
+      "answers": [
+        "Combien de fois on ôte 5",
+        "Combien de chiffres a n",
+        "Combien de fois on ôte n"
+      ],
+      "explanation": "Tant que n ≥ 5 : n ← n − 5 et c ← c + 1."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Pourquoi y a-t-il une infinité de triplets pythagoriciens ?",
+      "answers": [
+        "(3n, 4n, 5n) en est un",
+        "Les carrés sont pairs",
+        "c peut être négatif"
+      ],
+      "explanation": "(3n)² + (4n)² = (5n)² pour tout entier n : il faut donc borner la recherche."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "x⁴⁵ = x³² × x⁸ × x⁴ × …",
+      "answers": [
+        "x",
+        "x²",
+        "x¹⁶"
+      ],
+      "explanation": "45 = 32 + 8 + 4 + 1."
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "Calculer xⁿ en multipliant n fois par x : combien d'itérations ?",
+      "answers": [
+        "n",
+        "log₂(n)",
+        "n²"
+      ]
+    },
+    {
+      "chapitre": "2 – Spécifications et efficacité",
+      "question": "L'exponentiation rapide fait combien d'itérations pour xⁿ ?",
+      "answers": [
+        "Environ log₂(n)",
+        "Environ n",
+        "Environ n²"
+      ],
+      "explanation": "On divise l'exposant par 2 à chaque tour : bien plus efficace."
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Le pseudocode sert surtout à rendre un algorithme compréhensible par…",
+      "answers": [
+        "Un humain",
+        "Une machine",
+        "Un compilateur"
+      ]
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Existe-t-il un vocabulaire officiel unique pour le pseudocode ?",
+      "answers": [
+        "Non, aucun consensus",
+        "Oui, la norme ISO 5807",
+        "Oui, celui de Python"
+      ],
+      "explanation": "Il contient au moins FAIRE, SI, ALORS, SINON, TANTQUE… La norme ISO 5807 concerne les organigrammes."
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Quelle norme fixe les symboles des organigrammes ?",
+      "answers": [
+        "ISO 5807",
+        "ISO 9001",
+        "IEEE 754"
+      ]
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Dans un organigramme, le losange représente…",
+      "answers": [
+        "Une condition",
+        "Le début ou la fin",
+        "Des instructions"
+      ]
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Dans un organigramme, le rectangle arrondi représente…",
+      "answers": [
+        "Le début ou la fin",
+        "Une condition",
+        "Une boucle"
+      ]
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Dans un organigramme, le rectangle simple représente…",
+      "answers": [
+        "Des instructions",
+        "Une condition",
+        "Le début"
+      ]
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Lequel de ces mots désigne aussi un organigramme ?",
+      "answers": [
+        "Algorigramme",
+        "Pseudocode",
+        "Histogramme"
+      ]
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Lequel de ces mots désigne aussi un organigramme ?",
+      "answers": [
+        "Logigramme",
+        "Diagramme de Hasse",
+        "Hologramme"
+      ],
+      "explanation": "On dit aussi ordinogramme ou algorigramme."
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "« TANTQUE … FAIRE » est une boucle à…",
+      "answers": [
+        "Pré-condition",
+        "Post-condition",
+        "Sans condition"
+      ],
+      "explanation": "La condition est testée avant chaque itération."
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "« RÉPÉTER … JUSQU'À » est une boucle à…",
+      "answers": [
+        "Post-condition",
+        "Pré-condition",
+        "Sans condition"
+      ],
+      "explanation": "La condition est testée après chaque itération."
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Que vaut 0! (factorielle de 0) ?",
+      "answers": [
+        "1",
+        "0",
+        "Non défini"
+      ]
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Que vaut 5! ?",
+      "answers": [
+        "120",
+        "25",
+        "60"
+      ],
+      "explanation": "5 × 4 × 3 × 2 × 1 = 120."
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Dichotomie sur une fonction f croissante : il faut a et b tels que…",
+      "answers": [
+        "f(a) < 0 < f(b)",
+        "f(a) = f(b)",
+        "a et b positifs"
+      ]
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Dichotomie : m = (a + b) / 2 et f(m) > 0. Que fait-on ?",
+      "answers": [
+        "b ← m",
+        "a ← m",
+        "On s'arrête"
+      ],
+      "explanation": "Le zéro de f est entre a et m : on garde cette moitié."
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "Dichotomie avec une précision p : quand la boucle s'arrête-t-elle ?",
+      "answers": [
+        "Quand b − a ≤ p",
+        "Quand f(m) > 0",
+        "Après 10 tours"
+      ]
+    },
+    {
+      "chapitre": "3 – Pseudocode et organigrammes",
+      "question": "1 − 1/2 + 1/3 − 1/4 + 1/5 − … se rapproche de…",
+      "answers": [
+        "ln(2)",
+        "1",
+        "π/4"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Une structure de données sert à…",
+      "answers": [
+        "Organiser les données",
+        "Accélérer le processeur",
+        "Remplacer les variables"
+      ],
+      "explanation": "Agencer les données pour faciliter leur manipulation."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Lequel n'est PAS une structure de données ?",
+      "answers": [
+        "Une photo argentique",
+        "Une liste de nombres",
+        "Une image numérique"
+      ],
+      "explanation": "Une image numérique est un tableau de triplets (rouge, vert, bleu)."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Une valeur sentinelle indique…",
+      "answers": [
+        "La fin de la structure",
+        "Le début de la structure",
+        "Le plus grand élément"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "De quel type est une valeur sentinelle ?",
+      "answers": [
+        "Même type que les données",
+        "Toujours un booléen",
+        "Toujours un texte"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Code ASCII du caractère nul, qui marque la fin d'un texte ?",
+      "answers": [
+        "0",
+        "4",
+        "255"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Le caractère de code ASCII 4 signifie…",
+      "answers": [
+        "Fin de transmission",
+        "Retour à la ligne",
+        "Espace"
+      ],
+      "explanation": "Comme le caractère nul, il peut servir de sentinelle."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Exemple de valeur sentinelle en biologie ?",
+      "answers": [
+        "Les codons stop",
+        "Les globules rouges",
+        "Les chromosomes"
+      ],
+      "explanation": "Ils marquent la fin de la lecture de l'ARN messager."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Les numéros des éléments d'une liste s'appellent…",
+      "answers": [
+        "Les indices",
+        "Les pointeurs",
+        "Les sentinelles"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Si les numéros n'ont pas de relation d'ordre, on les appelle plutôt…",
+      "answers": [
+        "Des clés",
+        "Des indices",
+        "Des sentinelles"
+      ],
+      "explanation": "Association clé – valeur : les dictionnaires en Python."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "L = [5, 16, 8, 4, 2, 1]. Que vaut L[2] ?",
+      "answers": [
+        "8",
+        "16",
+        "4"
+      ],
+      "explanation": "Les indices commencent à 0."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "L = [5, 16, 8, 4, 2, 1]. Que vaut L[0] ?",
+      "answers": [
+        "5",
+        "16",
+        "Rien : erreur"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Dans le texte « Hello world ! », quel est le caractère n°5 ?",
+      "answers": [
+        "Un espace",
+        "o",
+        "w"
+      ],
+      "explanation": "H(0) e(1) l(2) l(3) o(4) espace(5)."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Quelle est la taille d'une liste vide ?",
+      "answers": [
+        "0",
+        "1",
+        "Non définie"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Liste de taille N, indices à partir de 0. L'élément L[N]…",
+      "answers": [
+        "N'existe pas",
+        "Est le dernier",
+        "Vaut 0"
+      ],
+      "explanation": "Le dernier élément est L[N−1]."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "A = [6, 5, 9] et B = [8, 7]. Que donne la concaténation A + B ?",
+      "answers": [
+        "[6, 5, 9, 8, 7]",
+        "[8, 7, 6, 5, 9]",
+        "[14, 12, 9]"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "La concaténation de listes est-elle commutative ?",
+      "answers": [
+        "Non : A+B ≠ B+A",
+        "Oui : A+B = B+A",
+        "Seulement si triées"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Tester si une liste est vide revient à tester si…",
+      "answers": [
+        "Sa taille vaut 0",
+        "Son 1ᵉʳ élément vaut 0",
+        "Elle contient NULL"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "L = [8, [[5, 2], 1, [3, 0]], [4, 7], 9, 6]. Quelle est sa taille ?",
+      "answers": [
+        "5",
+        "9",
+        "3"
+      ],
+      "explanation": "Elle contient 5 éléments : 8, une liste, une liste, 9 et 6."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "L = [8, [[5, 2], 1, [3, 0]], [4, 7], 9, 6]. Quelle est sa dimension ?",
+      "answers": [
+        "3",
+        "5",
+        "2"
+      ],
+      "explanation": "Il faut au plus 3 indices, par exemple L[1][0][1]."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "L = [8, [[5, 2], 1, [3, 0]], [4, 7], 9, 6]. Que vaut L[2][1] ?",
+      "answers": [
+        "7",
+        "4",
+        "1"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "L = [8, [[5, 2], 1, [3, 0]], [4, 7], 9, 6]. Que vaut L[1][0][1] ?",
+      "answers": [
+        "2",
+        "5",
+        "1"
+      ],
+      "explanation": "L[1] = [[5, 2], 1, [3, 0]], L[1][0] = [5, 2], puis l'élément n°1 : 2."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "La dimension d'une liste, c'est…",
+      "answers": [
+        "Le nombre max d'indices",
+        "Son nombre d'éléments",
+        "Sa plus grande valeur"
+      ],
+      "explanation": "Nombre maximal d'indices nécessaires pour atteindre un élément qui n'est pas une liste."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Quelle est la dimension de la liste [7, 8, 9, 6] ?",
+      "answers": [
+        "1",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Un tableau est une liste dont…",
+      "answers": [
+        "La taille est fixée",
+        "Les éléments sont triés",
+        "Les éléments sont chaînés"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Avantage d'un tableau ?",
+      "answers": [
+        "Accès rapide aux éléments",
+        "Insertion sans décalage",
+        "Taille illimitée"
+      ],
+      "explanation": "Tout élément est accessible aussi vite qu'une variable."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Pour insérer un élément au milieu d'un tableau, il faut…",
+      "answers": [
+        "Décaler les suivants",
+        "Changer un pointeur",
+        "Créer une pile"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Dans une liste simplement chaînée, chaque élément a…",
+      "answers": [
+        "Un pointeur au suivant",
+        "Un indice fixe",
+        "Une taille fixée"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Insérer un élément dans une liste chaînée demande de…",
+      "answers": [
+        "Changer des pointeurs",
+        "Décaler les éléments",
+        "Tout recopier"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Inconvénient d'une liste simplement chaînée ?",
+      "answers": [
+        "Accès lent à un élément",
+        "Taille fixée",
+        "Insertion difficile"
+      ],
+      "explanation": "Pour atteindre un élément, il faut parcourir tous ceux qui le précèdent."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Une liste doublement chaînée a en plus des pointeurs vers…",
+      "answers": [
+        "Le précédent",
+        "Le dernier élément",
+        "Le fond de la pile"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Tableau [7, 8, 9, 6, _] avec une case vide. Quelle est sa taille ?",
+      "answers": [
+        "5",
+        "4",
+        "1"
+      ],
+      "explanation": "La taille d'un tableau est fixée, cases vides comprises."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Liste chaînée 7 → 8 → 9 → 6. Que vaut L[1] ?",
+      "answers": [
+        "8",
+        "7",
+        "9"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Pour trier la liste chaînée 7 → 8 → 9 → 6, on…",
+      "answers": [
+        "Change deux pointeurs",
+        "Décale tous les éléments",
+        "Recrée la liste"
+      ],
+      "explanation": "9 pointe vers la sentinelle et 6 pointe vers 7."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Pour trier le tableau [7, 8, 9, 6, _], on…",
+      "answers": [
+        "Décale tout, 6 en tête",
+        "Change un pointeur",
+        "Échange 7 et 6"
+      ],
+      "explanation": "T[4] ← T[3], T[3] ← T[2], T[2] ← T[1], T[1] ← T[0], T[0] ← T[4], puis on vide T[4]."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Dans une pile, quel élément est accessible ?",
+      "answers": [
+        "Le dernier ajouté",
+        "Le premier ajouté",
+        "N'importe lequel"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Une pile fonctionne selon le principe…",
+      "answers": [
+        "D.E.P.S. (LIFO)",
+        "P.E.P.S. (FIFO)",
+        "Au hasard"
+      ],
+      "explanation": "Dernier Entré, Premier Sorti."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Une file fonctionne selon le principe…",
+      "answers": [
+        "P.E.P.S. (FIFO)",
+        "D.E.P.S. (LIFO)",
+        "Du plus petit d'abord"
+      ],
+      "explanation": "Premier Entré, Premier Sorti."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Le mot anglais pour « pile » est…",
+      "answers": [
+        "Stack",
+        "Queue",
+        "Heap"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Le mot anglais pour « file » est…",
+      "answers": [
+        "Queue",
+        "Stack",
+        "Tail"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Le dernier élément ajouté à une pile s'appelle…",
+      "answers": [
+        "Le sommet",
+        "Le fond",
+        "La tête"
+      ],
+      "explanation": "En anglais : top."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Le premier élément ajouté à une pile s'appelle…",
+      "answers": [
+        "Le fond",
+        "Le sommet",
+        "La queue"
+      ],
+      "explanation": "En anglais : bottom."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Le premier élément ajouté à une file s'appelle…",
+      "answers": [
+        "La tête",
+        "La queue",
+        "Le sommet"
+      ],
+      "explanation": "En anglais : head."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Le dernier élément ajouté à une file s'appelle…",
+      "answers": [
+        "La queue",
+        "La tête",
+        "Le fond"
+      ],
+      "explanation": "En anglais : tail."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Ajouter un élément au sommet d'une pile se dit…",
+      "answers": [
+        "Empiler (push)",
+        "Enfiler",
+        "Dépiler (pop)"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Dépiler (pop) renvoie…",
+      "answers": [
+        "Le dernier ajouté",
+        "Le premier ajouté",
+        "La taille de la pile"
+      ],
+      "explanation": "Et le retire de la pile."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Défiler une file renvoie…",
+      "answers": [
+        "Le premier ajouté",
+        "Le dernier ajouté",
+        "Le plus grand"
+      ],
+      "explanation": "Et le retire de la file."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Que se passe-t-il si on dépile une pile vide ?",
+      "answers": [
+        "Une erreur",
+        "Elle renvoie 0",
+        "Rien du tout"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Avant de dépiler, il faut tester si…",
+      "answers": [
+        "La pile est non vide",
+        "La pile est pleine",
+        "Le sommet vaut 0"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Quelle structure pour garder un historique des actions (annuler) ?",
+      "answers": [
+        "Une pile",
+        "Une file",
+        "Un tableau trié"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Quelle structure pour traiter des tâches dans leur ordre d'arrivée ?",
+      "answers": [
+        "Une file",
+        "Une pile",
+        "Un ensemble"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Opérations de base d'une pile : tester si elle est vide, empiler et…",
+      "answers": [
+        "Dépiler",
+        "Trier",
+        "Concaténer"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Opérations de base d'une file : tester si elle est vide, enfiler et…",
+      "answers": [
+        "Défiler",
+        "Dépiler",
+        "Inverser"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "On empile 1, puis 2, puis 3. Que renvoie un dépilement ?",
+      "answers": [
+        "3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "On enfile 1, puis 2, puis 3. Que renvoie un défilement ?",
+      "answers": [
+        "1",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "On empile 4, 7 puis 2, puis on dépile deux fois. Quel est le sommet ?",
+      "answers": [
+        "4",
+        "2",
+        "7"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "On enfile 4, 7 puis 2, puis on défile une fois. Quelle est la tête ?",
+      "answers": [
+        "7",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Compter les éléments d'une pile sans la perdre : on dépile tout dans…",
+      "answers": [
+        "Une pile auxiliaire",
+        "Une file",
+        "Une seule variable"
+      ],
+      "explanation": "Puis on rempile tout dans la pile de départ : elle retrouve son ordre."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Avec deux piles, on peut implémenter…",
+      "answers": [
+        "Une file",
+        "Un tableau",
+        "Une liste chaînée"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Lequel est bien parenthésé ?",
+      "answers": [
+        "[{()}]",
+        "{[}]",
+        "(()"
+      ]
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Fusion de deux listes triées : à chaque étape, on prend…",
+      "answers": [
+        "Le plus petit des deux",
+        "Le plus grand des deux",
+        "Toujours à gauche"
+      ],
+      "explanation": "On compare les premiers éléments restants des deux listes."
+    },
+    {
+      "chapitre": "4 – Structures de données",
+      "question": "Une liste est triée dans l'ordre croissant si…",
+      "answers": [
+        "L[i] ≤ L[i+1] partout",
+        "L[0] est le minimum",
+        "Sa taille est paire"
+      ]
+    },
+    {
+      "chapitre": "5 – Techniques de résolution",
+      "question": "Découper un problème en sous-problèmes moins complexes : approche…",
+      "answers": [
+        "Diviser pour régner",
+        "Glouton",
+        "Force brute"
+      ]
+    },
+    {
+      "chapitre": "5 – Techniques de résolution",
+      "question": "Avantage de l'approche glouton ?",
+      "answers": [
+        "Elle est rapide",
+        "Toujours optimale",
+        "Elle examine tout"
+      ]
+    },
+    {
+      "chapitre": "5 – Techniques de résolution",
+      "question": "Inconvénient de l'approche glouton ?",
+      "answers": [
+        "Pas toujours optimale",
+        "Très lente",
+        "Ne finit jamais"
+      ]
+    },
+    {
+      "chapitre": "5 – Techniques de résolution",
+      "question": "Inconvénient de la force brute ?",
+      "answers": [
+        "Longue et coûteuse",
+        "Pas optimale",
+        "Une seule solution"
+      ]
+    },
+    {
+      "chapitre": "5 – Techniques de résolution",
+      "question": "La force brute garantit-elle de trouver une meilleure solution ?",
+      "answers": [
+        "Oui",
+        "Non",
+        "Seulement par chance"
+      ],
+      "explanation": "Elle examine toutes les possibilités, et peut même lister toutes les solutions optimales."
+    },
+    {
+      "chapitre": "5 – Techniques de résolution",
+      "question": "Pièces de 1 €, 3 € et 4 €. Payer 6 € en glouton : combien de pièces ?",
+      "answers": [
+        "3 (4 + 1 + 1)",
+        "2 (3 + 3)",
+        "6 (6 × 1)"
+      ],
+      "explanation": "Le glouton prend d'abord la plus grosse pièce, 4 €."
+    },
+    {
+      "chapitre": "5 – Techniques de résolution",
+      "question": "Pièces de 1 €, 3 € et 4 €. Le moins de pièces possible pour 6 € ?",
+      "answers": [
+        "2 (3 + 3)",
+        "3 (4 + 1 + 1)",
+        "1"
+      ],
+      "explanation": "Le glouton ne la trouve pas : il n'est pas toujours optimal."
+    },
+    {
+      "chapitre": "5 – Techniques de résolution",
+      "question": "Ouvrir un cadenas en essayant tous les codes, c'est…",
+      "answers": [
+        "De la force brute",
+        "Une approche glouton",
+        "Diviser pour régner"
+      ]
+    },
+    {
+      "chapitre": "5 – Techniques de résolution",
+      "question": "Chercher un nombre dans une liste triée par dichotomie, c'est…",
+      "answers": [
+        "Diviser pour régner",
+        "De la force brute",
+        "Une approche glouton"
+      ]
+    },
+    {
+      "chapitre": "5 – Techniques de résolution",
+      "question": "[7, 8, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, …] : quel est l'indice du 0 ?",
+      "answers": [
+        "11",
+        "12",
+        "0"
+      ]
+    },
+    {
+      "chapitre": "5 – Techniques de résolution",
+      "question": "A = [3, 9, 2, 3, 5, 6, 7, 4]. Indice de la valeur maximale ?",
+      "answers": [
+        "1",
+        "9",
+        "6"
+      ]
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Une relation d'ordre est réflexive, transitive et…",
+      "answers": [
+        "Antisymétrique",
+        "Symétrique",
+        "Commutative"
+      ]
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Réflexive signifie que, pour tout élément x…",
+      "answers": [
+        "x ≤ x",
+        "x < x",
+        "x ≤ 0"
+      ]
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Antisymétrique : si x ≤ y et y ≤ x, alors…",
+      "answers": [
+        "x = y",
+        "x < y",
+        "x ≠ y"
+      ]
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Transitive : si x ≤ y et y ≤ z, alors…",
+      "answers": [
+        "x ≤ z",
+        "z ≤ x",
+        "x = z"
+      ]
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Laquelle est une relation d'ordre TOTAL ?",
+      "answers": [
+        "≤ sur les réels",
+        "Divisibilité sur ℕ",
+        "Inclusion d'ensembles"
+      ]
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "La divisibilité sur les entiers positifs est…",
+      "answers": [
+        "Un ordre non total",
+        "Un ordre total",
+        "Pas un ordre"
+      ],
+      "explanation": "Par exemple, ni 4 ne divise 5, ni 5 ne divise 4."
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Avec l'inclusion, les ensembles {a} et {b} sont…",
+      "answers": [
+        "Incomparables",
+        "Égaux",
+        "{a} inclus dans {b}"
+      ]
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Un ensemble est totalement ordonné quand…",
+      "answers": [
+        "Tous sont comparables",
+        "Il est fini",
+        "Il contient 0"
+      ],
+      "explanation": "Pour tous x et y : x ≤ y ou y ≤ x."
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "L'égalité (=) est-elle une relation d'ordre ?",
+      "answers": [
+        "Oui",
+        "Non",
+        "Seulement sur ℕ"
+      ],
+      "explanation": "Elle est réflexive, antisymétrique et transitive."
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Par rapport à ≤, la relation ≥ est…",
+      "answers": [
+        "L'ordre opposé",
+        "L'ordre strict",
+        "Pas un ordre"
+      ]
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Un diagramme de Hasse représente…",
+      "answers": [
+        "Une relation d'ordre",
+        "Un algorithme",
+        "Une pile"
+      ]
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Diagramme de Hasse : si x ≤ y, le sommet de x est placé…",
+      "answers": [
+        "Plus bas que y",
+        "Plus haut que y",
+        "À droite de y"
+      ]
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Hasse : pourquoi ne pas relier x et z quand x ≤ y ≤ z ?",
+      "answers": [
+        "Par transitivité",
+        "Par réflexivité",
+        "Par symétrie"
+      ],
+      "explanation": "Le chemin x → y → z suffit à montrer x ≤ z."
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Pour la relation « divise », quel entier divise tous les autres ?",
+      "answers": [
+        "1",
+        "0",
+        "2"
+      ]
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Pour la relation « divise », 4 et 5 sont…",
+      "answers": [
+        "Incomparables",
+        "4 divise 5",
+        "5 divise 4"
+      ],
+      "explanation": "Sur le diagramme de Hasse, ils sont sur des chemins « parallèles »."
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Tri par sélection : à chaque étape, on…",
+      "answers": [
+        "Place le minimum restant",
+        "Échange deux voisins",
+        "Compte les valeurs"
+      ],
+      "explanation": "Le plus petit élément restant est échangé avec celui de la première place non triée."
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Tri par sélection de [7, 8, 9, 5, 6] : résultat de la 1ʳᵉ étape ?",
+      "answers": [
+        "[5, 8, 9, 7, 6]",
+        "[5, 7, 8, 9, 6]",
+        "[7, 8, 5, 9, 6]"
+      ],
+      "explanation": "Le minimum 5 est échangé avec le 7 en première position."
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Tri par sélection de [7, 8, 9, 5, 6] : combien d'échanges ?",
+      "answers": [
+        "4",
+        "2",
+        "10"
+      ],
+      "explanation": "[5,8,9,7,6] → [5,6,9,7,8] → [5,6,7,9,8] → [5,6,7,8,9]."
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Tri par insertion : un élément mal placé est…",
+      "answers": [
+        "Glissé vers la gauche",
+        "Mis en fin de liste",
+        "Échangé avec le minimum"
+      ],
+      "explanation": "Il recule jusqu'à sa place parmi les éléments déjà triés."
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Tri à bulles : chaque passage amène en fin de liste…",
+      "answers": [
+        "Le plus grand restant",
+        "Le plus petit",
+        "Un élément au hasard"
+      ],
+      "explanation": "La « bulle » remonte en s'échangeant avec ses voisins plus petits."
+    },
+    {
+      "chapitre": "6 – Relations d'ordre et tris",
+      "question": "Tri par insertion d'un tableau déjà trié : combien de permutations ?",
+      "answers": [
+        "0",
+        "1",
+        "Autant que d'éléments"
+      ]
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "La notation O(n) est une notation de…",
+      "answers": [
+        "Landau",
+        "Hasse",
+        "Euclide"
+      ]
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Complexité de la factorielle calculée avec une boucle de 1 à n ?",
+      "answers": [
+        "O(n), linéaire",
+        "O(n²)",
+        "O(1)"
+      ]
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Complexité de la moyenne d'une liste de n nombres ?",
+      "answers": [
+        "O(n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      "explanation": "Une boucle qui additionne chaque nombre une fois, puis une division."
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Deux boucles imbriquées allant chacune de 1 à n : quelle complexité ?",
+      "answers": [
+        "O(n²)",
+        "O(2n)",
+        "O(n)"
+      ],
+      "explanation": "n tours de la boucle externe × n tours de la boucle interne."
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Combien de fois peut-on diviser 1024 par 2 avant d'obtenir 1 ?",
+      "answers": [
+        "10",
+        "512",
+        "32"
+      ],
+      "explanation": "1024 = 2¹⁰ : c'est log₂(1024)."
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Moyenne glissante sur p nombres d'une liste de taille n : complexité ?",
+      "answers": [
+        "O((n − p) × p)",
+        "O(p)",
+        "O(n² × p)"
+      ],
+      "explanation": "Environ n − p moyennes, chacune de p nombres."
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Moyenne glissante, p = 3, de [7, 9, 8, 4, …] : quel est le 1ᵉʳ terme ?",
+      "answers": [
+        "8",
+        "7",
+        "24"
+      ],
+      "explanation": "(7 + 9 + 8) / 3 = 8."
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Moyenne glissante, p = 3, de [7, 9, 8, 4, …] : quel est le 2ᵉ terme ?",
+      "answers": [
+        "7",
+        "8",
+        "21"
+      ],
+      "explanation": "(9 + 8 + 4) / 3 = 7."
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Tri comptage avec M = 10 de la liste [7, 5, 7, 2] : que vaut C[7] ?",
+      "answers": [
+        "2",
+        "1",
+        "7"
+      ],
+      "explanation": "Le 7 apparaît deux fois."
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Tri comptage avec M = 10 de la liste [7, 5, 7, 2] : que vaut C[3] ?",
+      "answers": [
+        "0",
+        "1",
+        "3"
+      ],
+      "explanation": "Aucun 3 dans la liste à trier."
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Tri comptage : la liste de comptage C doit plutôt être…",
+      "answers": [
+        "Un tableau",
+        "Une liste chaînée",
+        "Une pile"
+      ],
+      "explanation": "Sa taille M ne change pas et on accède directement à C[a]."
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Tri comptage : quelle condition sur les nombres à trier ?",
+      "answers": [
+        "Entiers positifs < M",
+        "Réels quelconques",
+        "Nombres premiers"
+      ]
+    },
+    {
+      "chapitre": "7 – Complexité et examen final",
+      "question": "Complexité du tri comptage (vue au test final) ?",
+      "answers": [
+        "O(n), linéaire",
+        "O(n²)",
+        "O(log n)"
+      ]
+    },
+    {
+      "chapitre": "Tests",
+      "question": "« Tant que a ≥ b : a ← a − b ». Pourquoi b ne doit-il pas être nul ?",
+      "answers": [
+        "Sinon boucle infinie",
+        "Sinon a devient négatif",
+        "Sinon a = b"
+      ]
+    },
+    {
+      "chapitre": "Tests",
+      "question": "« Tant que a ≥ b : a ← a − b », en comptant les tours : on calcule…",
+      "answers": [
+        "Une division euclidienne",
+        "Un PGCD",
+        "Une factorielle"
+      ],
+      "explanation": "Le compteur donne le quotient, a contient le reste."
+    },
+    {
+      "chapitre": "Tests",
+      "question": "À la fin de « tant que a ≥ b : a ← a − b », a contient…",
+      "answers": [
+        "Le reste de a ÷ b",
+        "Le quotient de a ÷ b",
+        "Le PGCD de a et b"
+      ]
+    },
+    {
+      "chapitre": "Tests",
+      "question": "Trier 4 nombres en triant les 3 premiers, puis les 3 derniers :",
+      "answers": [
+        "Ne marche pas toujours",
+        "Marche toujours",
+        "Ne marche jamais"
+      ],
+      "explanation": "Contre-exemple : 1, 2, 3, 4 donne 3, 4, 2, 1 en ordre décroissant."
+    },
+    {
+      "chapitre": "Tests",
+      "question": "Suite de Syracuse : si n est pair, on le remplace par…",
+      "answers": [
+        "n / 2",
+        "3n + 1",
+        "n − 1"
+      ]
+    },
+    {
+      "chapitre": "Tests",
+      "question": "Suite de Syracuse : si n est impair, on le remplace par…",
+      "answers": [
+        "3n + 1",
+        "n / 2",
+        "2n + 1"
+      ]
+    },
+    {
+      "chapitre": "Tests",
+      "question": "Suite de Syracuse partant de 3 : quel est le nombre suivant ?",
+      "answers": [
+        "10",
+        "1",
+        "6"
+      ],
+      "explanation": "3 est impair : 3 × 3 + 1 = 10."
+    },
+    {
+      "chapitre": "Tests",
+      "question": "Syracuse depuis 3 : combien de nombres jusqu'à 1 (3 et 1 compris) ?",
+      "answers": [
+        "8",
+        "7",
+        "6"
+      ],
+      "explanation": "3, 10, 5, 16, 8, 4, 2, 1."
+    },
+    {
+      "chapitre": "Tests",
+      "question": "La conjecture de Syracuse (« on finit toujours par 1 ») est…",
+      "answers": [
+        "Non démontrée",
+        "Démontrée vraie",
+        "Démontrée fausse"
+      ],
+      "explanation": "C'est un problème ouvert : si elle est vraie, le calcul de la suite est bien un algorithme."
+    },
+    {
+      "chapitre": "Tests",
+      "question": "Anthyphérèse (soustractions successives) : ALGO(30, 42) renvoie…",
+      "answers": [
+        "6",
+        "12",
+        "72"
+      ]
+    },
+    {
+      "chapitre": "Tests",
+      "question": "L'anthyphérèse (soustractions successives) calcule…",
+      "answers": [
+        "Le PGCD",
+        "Le PPCM",
+        "Le quotient"
+      ]
+    }
+  ]
+}
