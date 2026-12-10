@@ -43,7 +43,8 @@ src/
                       puis questions, vies, score
   ui/                 interface : menu, HUD, Game Over
 public/               fichiers servis tels quels (accessibles depuis /...)
-  assets/hero/        personnage (robot.fbx : rig Mixamo, animations Walking et Running)
+  assets/hero/        personnages (robot.fbx, nova.fbx : rig Mixamo, 30 fps, animations
+                      Running, Walking, Saut, Roulade, Gauche, Droite)
   assets/decor/       décor
   assets/audio/       sons et musique
   data/               questions (JSON)
