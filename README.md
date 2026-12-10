@@ -1,0 +1,55 @@
+# Revision Runner
+
+Jeu web de révision d'algorithmique façon endless runner, pour les étudiants d'aivancity.
+Le héros court sur 3 voies ; chaque voie correspond à une réponse. Bonne réponse : on continue. Mauvaise réponse : on perd une vie (3 vies).
+
+Stack : [Three.js](https://threejs.org/) (3D) + [Vite](https://vite.dev/) (serveur de dev et build).
+
+## Lancer le projet
+
+Prérequis : [Node.js](https://nodejs.org/) 20 ou plus récent.
+
+```bash
+git clone https://github.com/Malonejoker/Temple_run.git
+cd Temple_run
+npm install      # une seule fois, installe Three.js et Vite
+npm run dev      # lance le jeu
+```
+
+Ouvrir ensuite le lien affiché dans le terminal (en général http://localhost:5173). La page se recharge toute seule à chaque modification.
+
+Autres commandes :
+
+- `npm run build` : produit la version finale dans `dist/`.
+- `npm run preview` : lance cette version finale en local pour la tester.
+
+## Arborescence
+
+```
+index.html            page du jeu
+src/
+  main.js             point d'entrée : crée le monde, charge le héros, boucle d'animation
+  style.css
+  scene/              3D : piste, caméra, lumières (world.js), héros (hero.js)
+  game/               règles du jeu : voies, questions, vies, score
+  ui/                 interface : menu, HUD, Game Over
+public/               fichiers servis tels quels (accessibles depuis /...)
+  assets/hero/        personnage (robot.fbx : rig Mixamo, animations Walking et Running)
+  assets/decor/       décor
+  assets/audio/       sons et musique
+  data/               questions (JSON)
+docs/                 documents du projet (maquette, notes)
+```
+
+Les fichiers à charger dans le jeu (modèles 3D, sons, questions) vont dans `public/` : `public/assets/hero/robot.fbx` se charge avec l'URL `/assets/hero/robot.fbx`.
+
+## Liens
+
+- Maquette Figma : https://www.figma.com/design/uuKRWSwahz3ifNUCoZJeKX
+- Tableau Trello : https://trello.com/b/OhWCviqF
+
+## Travailler à deux
+
+- Avant de commencer : `git pull`.
+- Une fonctionnalité = une branche (`git switch -c sprint1-deplacements`), puis une pull request sur GitHub que l'autre relit.
+- Ne jamais pousser `node_modules/` ni `dist/` (déjà exclus par le `.gitignore`).

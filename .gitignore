@@ -5,3 +5,10 @@
 *.blend1
 *.blend2
 *.fbm/
+
+# Node / Vite
+node_modules/
+dist/
+
+# Windows
+Thumbs.db
