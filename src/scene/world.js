@@ -3,7 +3,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { COLORS } from '../theme.js';
+import { COLORS, LIGHT_LEVEL } from '../theme.js';
 import { createSky } from './sky.js';
 import { createTrack } from './track.js';
 import { createCity } from './city.js';
@@ -79,7 +79,7 @@ export function createWorld(container) {
   // Halo autour des néons et des fenêtres (bloom), puis tone mapping et couleurs sRGB.
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(container.clientWidth, container.clientHeight), 0.6, 0.5, 0.88);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(container.clientWidth, container.clientHeight), 0.6 * LIGHT_LEVEL, 0.5, 0.88);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
