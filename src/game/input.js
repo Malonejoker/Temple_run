@@ -4,12 +4,12 @@
 // KeyS et KeyD tombent sur Z, Q, S et D ; sur un clavier QWERTY, sur W, A, S et D.
 //
 //   Gauche  : ← ou Q          Droite  : → ou D
-//   Sauter  : ↑, Z ou Espace  Roulade : ↓ ou S
+//   Sauter  : ↑ ou Z          Roulade : ↓ ou S
 //   Au doigt : glisser à gauche, à droite, vers le haut (saut) ou vers le bas (roulade).
 
 const LEFT = new Set(['ArrowLeft', 'KeyA']);
 const RIGHT = new Set(['ArrowRight', 'KeyD']);
-const JUMP = new Set(['ArrowUp', 'KeyW', 'Space']);
+const JUMP = new Set(['ArrowUp', 'KeyW']);
 const ROLL = new Set(['ArrowDown', 'KeyS']);
 const SWIPE_MIN = 40; // distance minimale d'un glissement, en pixels
 
@@ -27,7 +27,7 @@ export function listenControls({ onMove, onJump = () => {}, onRoll = () => {} },
     else if (JUMP.has(event.code)) action = onJump;
     else if (ROLL.has(event.code)) action = onRoll;
     if (!action) return;
-    event.preventDefault(); // pas de défilement de la page avec les flèches ou Espace
+    event.preventDefault(); // pas de défilement de la page avec les flèches
     action();
   }
 

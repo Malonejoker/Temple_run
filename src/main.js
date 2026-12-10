@@ -6,6 +6,7 @@ import { createMoveController } from './game/moves.js';
 import { listenControls } from './game/input.js';
 
 const RUN_SPEED = 12; // vitesse de défilement de la piste en course, en m/s
+const WALK_SPEED = 3;
 const CAMERA_FOLLOW = 0.4; // la caméra suit 40 % du déplacement latéral du héros
 
 const container = document.getElementById('app');
@@ -24,13 +25,13 @@ world.scene.add(player);
 const lanes = createLaneController(LANES);
 const moves = createMoveController();
 let hero = null;
-const speed = RUN_SPEED;
+let speed = RUN_SPEED;
 
 try {
   hero = await loadHero();
   player.add(hero.object);
   hero.play('Running');
-  status.textContent = '← → ou Q D : changer de voie · ↑ ou Z ou Espace : sauter · ↓ ou S : roulade';
+  status.textContent = '← → ou Q D : changer de voie · ↑ ou Z : sauter · ↓ ou S : roulade · Espace : marcher / courir';
 } catch (error) {
   console.error(error);
   status.textContent = 'Impossible de charger le personnage (voir la console).';
@@ -51,6 +52,15 @@ listenControls(
   },
   world.renderer.domElement,
 );
+
+// Espace : passer de la course à la marche et inversement.
+window.addEventListener('keydown', (event) => {
+  if (event.code !== 'Space' || event.repeat || !hero) return;
+  event.preventDefault();
+  const running = speed === RUN_SPEED;
+  speed = running ? WALK_SPEED : RUN_SPEED;
+  hero.play(running ? 'Walking' : 'Running');
+});
 
 const { camera } = world;
 const cameraBase = camera.position.clone();
