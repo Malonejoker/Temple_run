@@ -26,8 +26,11 @@ Autres commandes :
 
 ## Commandes du jeu
 
-- **← / →** (ou **Q / D** en AZERTY, **A / D** en QWERTY, ou glisser le doigt) : changer de voie.
-- **Espace** : marcher / courir (test des animations, provisoire).
+- **← / →** (ou **Q / D** en AZERTY, **A / D** en QWERTY, ou glisser à gauche / à droite) : changer de voie.
+- **↑** ou **Espace** (ou **Z** en AZERTY, **W** en QWERTY, ou glisser vers le haut) : sauter.
+- **↓** (ou **S**, ou glisser vers le bas) : roulade. En plein saut, elle fait redescendre tout de suite.
+
+La luminosité des néons, de leurs reflets et du halo se règle en un seul endroit : `LIGHT_LEVEL` dans `src/theme.js`.
 
 ## Arborescence
 

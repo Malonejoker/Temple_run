@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { LIGHT_LEVEL } from '../theme.js';
 import { random } from './textures.js';
 
 // Tronçons de rue modélisés dans Blender (tools/blender/street_modules.py → street.glb).
@@ -25,7 +26,15 @@ export function createStreet() {
     for (const variant of variants) {
       variant.position.set(0, 0, 0);
       variant.traverse((o) => {
-        if (o.isMesh) o.receiveShadow = true;
+        if (!o.isMesh) return;
+        o.receiveShadow = true;
+        // Même réglage de luminosité que les néons du code (theme.js).
+        for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+          if (!m.userData.dimmed) {
+            m.emissiveIntensity *= LIGHT_LEVEL;
+            m.userData.dimmed = true;
+          }
+        }
       });
     }
     for (let i = 0; i < COUNT; i++) {
