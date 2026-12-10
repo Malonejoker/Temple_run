@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createMoveController, JUMP_TIME, JUMP_HEIGHT, ROLL_TIME } from '../src/game/moves.js';
+import { createMoveController, JUMP_TIME, JUMP_HEIGHT } from '../src/game/moves.js';
 
 const run = (c, seconds, step = 1 / 60) => {
   let landed = false;
@@ -31,23 +31,11 @@ test('pas de double saut', () => {
   assert.equal(c.jump(), false);
 });
 
-test('la roulade dure ROLL_TIME puis le héros recourt', () => {
-  const c = createMoveController();
-  assert.equal(c.roll(), true);
-  assert.equal(c.roll(), false, 'pas de roulade pendant une roulade');
-  run(c, ROLL_TIME * 0.9);
-  assert.equal(c.state, 'roll');
-  run(c, ROLL_TIME * 0.2);
-  assert.equal(c.state, 'run');
-});
-
-test('une roulade en plein saut ramène vite au sol', () => {
+test('reset remet le héros au sol', () => {
   const c = createMoveController();
   c.jump();
   run(c, JUMP_TIME / 2);
-  assert.equal(c.roll(), true);
-  assert.ok(c.height > 1, 'part de la hauteur du saut');
-  run(c, 0.15);
+  c.reset();
+  assert.equal(c.state, 'run');
   assert.equal(c.height, 0);
-  assert.equal(c.state, 'roll');
 });

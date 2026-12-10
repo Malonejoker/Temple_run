@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Convertir un personnage FBX en GLB léger</title>
+    <style>
+      body { font: 16px system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; background: #0b0820; color: #f5f3ff; }
+      code { color: #22d3ee; }
+      li { margin: 4px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>FBX → GLB léger</h1>
+    <p>
+      Outil de l'équipe (pas utilisé par le jeu). Lancer <code>npm run dev</code>, ouvrir
+      <code>http://localhost:5173/tools/fbx-vers-glb.html</code>, choisir un ou plusieurs FBX de personnage
+      (Meshy + Mixamo, animations Running et Walking) : un GLB est téléchargé pour chacun. Le mettre dans
+      <code>public/assets/hero/</code> et l'ajouter à <code>HEROES</code> (src/scene/hero.js) et <code>SKINS</code>
+      (src/game/profile.js).
+    </p>
+    <p>
+      Ce qui allège le fichier : textures réduites à 1024 px et enregistrées en WebP, poids et numéros
+      des os sur 8 bits au lieu de 32. Le personnage est exporté tel que three.js le lit
+      dans le FBX (mêmes os, mêmes animations), avec le matériau du jeu (PBR).
+    </p>
+    <input id="files" type="file" accept=".fbx" multiple />
+    <ul id="log"></ul>
+    <script type="module">
+      import * as THREE from 'three';
+      import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
+      import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
+
+      const TEXTURE_SIZE = 1024;
+
+      /** Remplace le matériau Phong du FBX par le matériau PBR du jeu ; textures en WebP. */
+      function prepare(object) {
+        object.traverse((child) => {
+          if (!child.isMesh) return;
+          const old = child.material;
+          const material = new THREE.MeshStandardMaterial({
+            name: old.name,
+            map: old.map,
+            normalMap: old.normalMap,
+            roughness: 0.5,
+            metalness: 0.35,
+          });
+          for (const texture of [material.map, material.normalMap]) {
+            if (texture) texture.userData.mimeType = 'image/webp';
+          }
+          child.material = material;
+        });
+      }
+
+      /** Poids et numéros des os sur 8 bits (au lieu de 32) : format standard du glTF. */
+      function quantize(object) {
+        object.traverse((child) => {
+          if (!child.isMesh) return;
+          const geometry = child.geometry;
+          const weights = geometry.getAttribute('skinWeight');
+          if (weights && !weights.normalized) {
+            const data = new Uint8Array(weights.count * 4);
+            for (let i = 0; i < weights.count; i++) {
+              const w = [weights.getX(i), weights.getY(i), weights.getZ(i), weights.getW(i)];
+              const sum = w.reduce((a, b) => a + b, 0) || 1;
+              const q = w.map((v) => Math.round((v / sum) * 255));
+              q[q.indexOf(Math.max(...q))] += 255 - q.reduce((a, b) => a + b, 0); // total exact = 255
+              data.set(q, i * 4);
+            }
+            geometry.setAttribute('skinWeight', new THREE.BufferAttribute(data, 4, true));
+          }
+          const indices = geometry.getAttribute('skinIndex');
+          if (indices && !(indices.array instanceof Uint8Array)) {
+            geometry.setAttribute('skinIndex', new THREE.BufferAttribute(Uint8Array.from(indices.array), 4));
+          }
+        });
+      }
+
+      /** Les textures intégrées au FBX se décodent après coup : on attend qu'elles soient prêtes. */
+      async function texturesReady(object) {
+        const textures = new Set();
+        object.traverse((child) => {
+          if (!child.isMesh) return;
+          for (const material of [].concat(child.material)) {
+            for (const texture of [material.map, material.normalMap]) if (texture) textures.add(texture);
+          }
+        });
+        // three.js ne met l'image dans la texture qu'une fois chargée.
+        const ready = () => [...textures].every((t) => t.image && (t.image.complete ?? true) && t.image.width > 0);
+        for (let i = 0; i < 200 && !ready(); i++) await new Promise((r) => setTimeout(r, 50));
+        if (!ready()) throw new Error('textures non chargées');
+      }
+
+      /** Convertit un FBX (ArrayBuffer) en GLB (ArrayBuffer). */
+      export async function convert(buffer) {
+        const object = new FBXLoader().parse(buffer, '');
+        prepare(object);
+        await texturesReady(object);
+        quantize(object);
+        return new GLTFExporter().parseAsync(object, {
+          binary: true,
+          animations: object.animations,
+          maxTextureSize: TEXTURE_SIZE,
+        });
+      }
+      window.convertHero = async (url) => {
+        const glb = await convert(await (await fetch(url)).arrayBuffer());
+        // Renvoyé en base64 pour les scripts qui pilotent la page.
+        let binary = '';
+        const bytes = new Uint8Array(glb);
+        for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        return btoa(binary);
+      };
+
+      const log = document.getElementById('log');
+      document.getElementById('files').addEventListener('change', async (event) => {
+        for (const file of event.target.files) {
+          const item = document.createElement('li');
+          item.textContent = `${file.name} : conversion…`;
+          log.append(item);
+          try {
+            const glb = await convert(await file.arrayBuffer());
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
+            link.download = file.name.replace(/\.fbx$/i, '.glb');
+            link.click();
+            item.textContent = `${file.name} : ${(file.size / 1e6).toFixed(1)} Mo → ${(glb.byteLength / 1e6).toFixed(1)} Mo`;
+          } catch (error) {
+            console.error(error);
+            item.textContent = `${file.name} : échec (${error.message})`;
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
