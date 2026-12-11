@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 // départ), Nova Scout (rare), Neon Sentinel (épique, violet), Halo Sentinel (légendaire, or).
 // Les skins s'achètent dans la boutique ; noms, raretés et prix sont dans game/profile.js.
 // Le jeu charge des GLB légers (~3 Mo) convertis depuis les FBX d'origine (~11 Mo, rangés dans
-// assets-src/hero/) avec tools/fbx-vers-glb.html : textures en WebP 1024 px, matériau PBR du jeu.
+// assets-src/hero/) avec tools/fbx-vers-glb.html : textures en WebP 2048 px, matériau PBR du jeu.
 export const HEROES = {
   robot: '/assets/hero/robot.glb',
   nova: '/assets/hero/nova.glb',
@@ -17,18 +17,28 @@ const HERO_HEIGHT = 1.8; // en mètres
 
 // Les liserés colorés des armures (violet, or, cyan) brillent comme des néons. Le robot blanc,
 // sans couleur vive, ne change pas.
-const GLOW = { nova: 1.2, neon: 2.2, halo: 2.4 };
+// strength : intensité ; saturation : à partir de quelle saturation une couleur brille (début, plein).
+// Halo : son blanc tire sur le crème doré, donc seuls les liserés d'or bien saturés brillent,
+// sinon des taches du blanc s'allument et l'armure paraît abîmée.
+const GLOW = {
+  nova: { strength: 1.2, saturation: [0.18, 0.4] },
+  neon: { strength: 2.2, saturation: [0.18, 0.4] },
+  halo: { strength: 4.0, saturation: [0.4, 0.6] },
+};
 
 /**
  * Fait briller les zones vives et saturées de la texture (liserés, gravures, auréole) :
  * la couleur de la texture y est ajoutée en émission. Les zones blanches, grises ou noires restent mates.
  */
-function glowColoredParts(material, strength) {
+function glowColoredParts(material, glow) {
+  const strength = glow?.strength ?? 0;
+  const [from, to] = glow?.saturation ?? [0.18, 0.4];
   if (!strength || !material.map) return;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.glowStrength = { value: strength };
+    shader.uniforms.glowSaturation = { value: new THREE.Vector2(from, to) };
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform float glowStrength;')
+      .replace('#include <common>', '#include <common>\nuniform float glowStrength;\nuniform vec2 glowSaturation;')
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
@@ -36,12 +46,12 @@ function glowColoredParts(material, strength) {
           vec3 c = diffuseColor.rgb;
           float hi = max(c.r, max(c.g, c.b));
           float saturation = hi - min(c.r, min(c.g, c.b));
-          float mask = smoothstep(0.18, 0.4, saturation) * smoothstep(0.25, 0.55, hi);
+          float mask = smoothstep(glowSaturation.x, glowSaturation.y, saturation) * smoothstep(0.25, 0.55, hi);
           totalEmissiveRadiance += c * mask * glowStrength;
         }`,
       );
   };
-  material.customProgramCacheKey = () => `hero-glow-${strength}`;
+  material.customProgramCacheKey = () => 'hero-glow';
 }
 const FADE = 0.25; // durée du fondu entre deux animations, en secondes
 const FADE_ONCE = 0.1; // fondu plus court pour les mouvements brefs (saut, roulade, pas de côté)
@@ -79,7 +89,7 @@ export async function loadHero(name = DEFAULT_HERO) {
     child.castShadow = true;
     // Matériau PBR (réglé à la conversion : rugosité 0,5, métal 0,35) : il prend les reflets néon
     // de la ville. Les liserés colorés brillent en plus.
-    glowColoredParts(child.material, GLOW[name] ?? 0);
+    glowColoredParts(child.material, GLOW[name]);
   });
 
   for (const clip of object.animations) {

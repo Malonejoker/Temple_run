@@ -19,7 +19,7 @@
       (src/game/profile.js).
     </p>
     <p>
-      Ce qui allège le fichier : textures réduites à 1024 px et enregistrées en WebP, poids et numéros
+      Ce qui allège le fichier : textures enregistrées en WebP (2048 px), poids et numéros
       des os sur 8 bits au lieu de 32. Le personnage est exporté tel que three.js le lit
       dans le FBX (mêmes os, mêmes animations), avec le matériau du jeu (PBR).
     </p>
@@ -30,7 +30,7 @@
       import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
       import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 
-      const TEXTURE_SIZE = 1024;
+      const TEXTURE_SIZE = 2048; // taille d'origine des textures Meshy : en dessous, les fins liserés deviennent flous
 
       /** Remplace le matériau Phong du FBX par le matériau PBR du jeu ; textures en WebP. */
       function prepare(object) {

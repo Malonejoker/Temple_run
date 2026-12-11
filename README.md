@@ -105,7 +105,7 @@ Les fichiers à charger dans le jeu (modèles 3D, sons, questions) vont dans `pu
 ### Ajouter un skin
 
 1. Exporter le personnage de Meshy en FBX avec ses animations Mixamo (au moins Running et Walking) et le ranger dans `assets-src/hero/`.
-2. `npm run dev`, ouvrir http://localhost:5173/tools/fbx-vers-glb.html et choisir le FBX : un GLB environ 3 fois plus léger est téléchargé (textures WebP 1024 px, matériau du jeu).
+2. `npm run dev`, ouvrir http://localhost:5173/tools/fbx-vers-glb.html et choisir le FBX : un GLB environ 3 fois plus léger est téléchargé (textures WebP 2048 px, matériau du jeu).
 3. Mettre le GLB dans `public/assets/hero/`, l'ajouter à `HEROES` (`src/scene/hero.js`) et à `SKINS` avec sa rareté et son prix (`src/game/profile.js`). Si ses liserés colorés doivent briller : `GLOW` dans `src/scene/hero.js`.
 
 ## Crédits

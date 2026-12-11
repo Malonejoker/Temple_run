@@ -64,11 +64,10 @@ let questions = [];
 let run = null;
 let earned = 0; // points gagnés pendant la partie en cours
 let tutorial = false; // la partie en cours est le tutoriel
-// Boutique : le héros tourne doucement tout seul ; on peut aussi le faire pivoter en le faisant
-// glisser (souris ou doigt), avec un peu d'élan quand on lâche.
-const SPIN_AUTO = 0.35; // rotation automatique, en radians par seconde
+// Boutique : le héros reste de face et ne tourne que quand on le fait glisser (souris ou doigt).
+// Il s'arrête dès qu'on lâche.
 const SPIN_DRAG = 0.012; // radians par pixel glissé
-const showcase = { yaw: 0, velocity: 0, dragging: false, lastX: 0, lastTime: 0, touched: false };
+const showcase = { yaw: 0, dragging: false, lastX: 0 };
 
 // ---------- Héros et skins ----------
 
@@ -171,7 +170,7 @@ function setState(next) {
   hero?.play(loopFor());
   // Les autres skins (~11 Mo chacun) ne se chargent qu'à la première visite de la boutique.
   if (next === 'shop') for (const skin of Object.keys(HEROES)) getHero(skin).catch(() => {});
-  if (next === 'shop') Object.assign(showcase, { yaw: 0, velocity: 0, dragging: false, touched: false });
+  if (next === 'shop') Object.assign(showcase, { yaw: 0, dragging: false });
   world.renderer.domElement.classList.toggle('is-showcase', next === 'shop');
   updateStatus();
 }
@@ -276,22 +275,16 @@ window.addEventListener('keydown', (event) => {
 const canvas = world.renderer.domElement;
 canvas.addEventListener('pointerdown', (event) => {
   if (state !== 'shop') return;
-  Object.assign(showcase, { dragging: true, touched: true, velocity: 0, lastX: event.clientX, lastTime: event.timeStamp });
+  Object.assign(showcase, { dragging: true, lastX: event.clientX });
   canvas.setPointerCapture(event.pointerId);
 });
 canvas.addEventListener('pointermove', (event) => {
   if (!showcase.dragging) return;
-  const turn = (event.clientX - showcase.lastX) * SPIN_DRAG;
-  const dt = Math.max((event.timeStamp - showcase.lastTime) / 1000, 1 / 120);
-  showcase.yaw += turn;
-  showcase.velocity = THREE.MathUtils.clamp(turn / dt, -12, 12);
+  showcase.yaw += (event.clientX - showcase.lastX) * SPIN_DRAG;
   showcase.lastX = event.clientX;
-  showcase.lastTime = event.timeStamp;
 });
-const stopDrag = (event) => {
-  if (!showcase.dragging) return;
+const stopDrag = () => {
   showcase.dragging = false;
-  if (event.timeStamp - showcase.lastTime > 80) showcase.velocity = 0; // doigt resté immobile : pas d'élan
 };
 canvas.addEventListener('pointerup', stopDrag);
 canvas.addEventListener('pointercancel', stopDrag);
@@ -359,16 +352,7 @@ world.renderer.setAnimationLoop((time) => {
   player.position.y = moves.height;
   player.rotation.z = lanes.lean;
   if (state === 'shop') {
-    // Boutique : le héros se tourne vers la caméra. Il pivote tout seul tant qu'on n'y a pas touché,
-    // sinon il garde l'élan du dernier glissement, qui s'amortit.
-    if (!showcase.dragging) {
-      if (showcase.touched) {
-        showcase.yaw += showcase.velocity * delta;
-        showcase.velocity *= Math.exp(-3 * delta);
-      } else {
-        showcase.yaw += SPIN_AUTO * delta;
-      }
-    }
+    // Boutique : le héros se tourne vers la caméra ; seul le glissement de la souris ou du doigt le fait pivoter.
     player.position.x = 0;
     player.rotation.z = 0;
     player.rotation.y = Math.PI + showcase.yaw;
